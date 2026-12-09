@@ -1,11 +1,11 @@
 # Diseño de construcción paralela del octree en C/OpenMP
 
-Estado: diseño técnico previo a implementación  
+Estado: implementación parcial incorporada y validada funcionalmente  
 Rama: `auditoria-y-correcciones`
 
-## 1. Hallazgo actual
+## 1. Hallazgo inicial y estado actual
 
-En `c_openmp/octree.c`, `construir_octree` recorre las partículas en un bucle secuencial y llama a `insertar` sobre una estructura de nodos compartida. Paralelizar directamente ese bucle provocaría escrituras concurrentes sobre nodos, hijos, acumuladores de masa/centro de masa y listas de índices. No es correcto añadir simplemente `#pragma omp parallel for` alrededor de la inserción actual.
+La construcción secuencial original permanece en `c_openmp/octree.c`. Se añadió una ruta alternativa en `c_openmp/octree_omp.c`: calcula claves Morton, ordena las entradas y construye subárboles independientes mediante tareas OpenMP. No se paraleliza la inserción sobre un octree mutable compartido.
 
 ## 2. Estrategia propuesta: Morton + ordenamiento + construcción por prefijos
 
@@ -53,3 +53,30 @@ Ejecutar con 1, 2, 4 y 8 hilos, varias repeticiones por configuración y N en el
 ## 6. Criterio de aceptación
 
 C/OpenMP no se marcará conforme hasta que la construcción del árbol utilice paralelismo real, se verifique ausencia de carreras (por ejemplo, con una herramienta compatible con el entorno), se superen las pruebas de estructura y fuerzas, y se presenten mediciones repetidas que permitan distinguir el coste de construcción del coste de recorrido.
+
+
+## 7. Implementación incorporada y validación
+
+La ruta OpenMP está implementada en `c_openmp/octree_omp.c` y expuesta por `octree_omp.h`.
+
+- Calcula límites y claves Morton de 21 bits por eje.
+- La generación de claves usa `#pragma omp parallel for`.
+- Ordena pares clave/índice con `qsort`; **esta fase sigue siendo secuencial**.
+- Construye nodos por rangos de octantes y crea tareas OpenMP para subárboles con al menos 256 partículas.
+- Calcula masa y centro de masa en cada nodo.
+- Conserva índices en hojas y limita profundidad para tratar claves idénticas/concentraciones.
+
+Pruebas automatizadas en CI:
+
+- 2.048 partículas uniformes, 1/2/4/8 hilos: todas las partículas aparecen en hojas; error de masa 0, centro de masa 5.551e-17 y fuerzas theta=0 idénticas a la referencia.
+- Casos de partículas coincidentes, sobre planos de división y en un cúmulo de escala 1e-10: todos superados con 1/2/4/8 hilos.
+- Integrador leapfrog, 100 partículas y 20 pasos: el estado final coincidió con la referencia secuencial en las configuraciones probadas.
+
+## 8. Trabajo todavía requerido
+
+- Paralelizar o justificar/mejorar la fase de ordenamiento Morton, que actualmente usa `qsort` secuencial.
+- Añadir medición aislada de claves, ordenamiento, construcción y fuerzas.
+- Ejecutar `benchmark_octree_omp` para 20k, 50k, 100k y 200k con al menos tres repeticiones en hardware identificado.
+- Validar con herramienta de detección de carreras compatible con GCC/OpenMP.
+- Añadir pruebas de conservación de energía para la ruta C/OpenMP.
+- No extrapolar los tiempos de CI a rendimiento de la máquina objetivo.
