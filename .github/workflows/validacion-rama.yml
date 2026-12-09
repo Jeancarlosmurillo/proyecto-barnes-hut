@@ -36,7 +36,7 @@ jobs:
       - name: Ejecutar pruebas unitarias
         run: python -m pytest pruebas -v
       - name: Medir conservacion de energia secuencial
-        run: python -m pruebas.medir_conservacion_energia --particulas 100 --pasos 100 --dt 0.001 --theta 0.5 --salida /tmp/energia_secuencial.csv
+        run: python -m pruebas.medir_conservacion_energia --particulas 100 --pasos 100 --dt 0.001 --theta 0.5 --tolerancia 0.0001 --salida /tmp/energia_secuencial.csv
 
       - name: Validar distribucion Morton con cuatro procesos
         run: mpirun --oversubscribe -np 4 python -m mpi.validar_distribucion_morton --particulas 1000
