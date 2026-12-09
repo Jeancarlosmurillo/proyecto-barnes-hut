@@ -43,7 +43,6 @@ def test_orden_morton_es_determinista_y_estable():
     assert np.array_equal(indices_a, indices_b)
     assert np.array_equal(claves_a, claves_b)
     assert np.all(claves_a[:-1] <= claves_a[1:])
-    # Las posiciones duplicadas conservan el orden original.
     duplicados = np.flatnonzero(
         np.all(posiciones == [0.5, 0.5, 0.5], axis=1)
     )
@@ -59,7 +58,7 @@ def test_particiones_balanceadas(cantidad, procesos):
     assert int(conteos.sum()) == cantidad
     assert len(conteos) == procesos
     assert len(desplazamientos) == procesos
-    assert int(conteos.max(initial=0) - conteos.min(initial=0)) <= 1
+    assert int(conteos.max() - conteos.min()) <= 1
     if procesos > 1:
         assert np.array_equal(
             desplazamientos[1:],
