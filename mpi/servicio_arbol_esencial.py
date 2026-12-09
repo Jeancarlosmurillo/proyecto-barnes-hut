@@ -50,17 +50,10 @@ def calcular_aceleraciones_mpi_esencial(comm, particulas_locales, theta=0.5):
                 )
             else:
                 payload = {
-                    "centros": np.empty((0, 3), dtype=np.float64),
-                    "mitades": np.empty(0, dtype=np.float64),
-                    "masas": np.empty(0, dtype=np.float64),
-                    "centros_masa": np.empty((0, 3), dtype=np.float64),
-                    "hijos": np.empty((0, 8), dtype=np.int64),
-                    "es_hoja": np.empty(0, dtype=np.bool_),
-                    "indices_hojas": np.empty(0, dtype=np.int64),
-                    "offsets_hojas": np.array([0], dtype=np.int64),
+                    "offsets": np.array([0], dtype=np.int64),
                     "posiciones": np.empty((0, 3), dtype=np.float64),
-                    "masas_particulas": np.empty(0, dtype=np.float64),
-                    "ids_particulas": np.empty(0, dtype=np.int64),
+                    "masas": np.empty(0, dtype=np.float64),
+                    "ids": np.empty(0, dtype=np.int64),
                 }
             payloads.append(payload)
 
