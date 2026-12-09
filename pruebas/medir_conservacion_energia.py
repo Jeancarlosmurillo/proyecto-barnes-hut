@@ -52,6 +52,10 @@ def main():
     parser.add_argument("--dt", type=float, default=0.001)
     parser.add_argument("--theta", type=float, default=0.5)
     parser.add_argument(
+        "--tolerancia", type=float, default=None,
+        help="Límite opcional para el error relativo máximo de energía",
+    )
+    parser.add_argument(
         "--salida",
         type=Path,
         default=Path("resultados/energia_secuencial.csv"),
@@ -66,6 +70,8 @@ def main():
         parser.error("--dt debe ser positivo")
     if args.theta < 0:
         parser.error("--theta no puede ser negativo")
+    if args.tolerancia is not None and args.tolerancia <= 0:
+        parser.error("--tolerancia debe ser positiva")
 
     particulas = generar_particulas(
         args.particulas, semilla=42
@@ -97,6 +103,11 @@ def main():
     print(f"dt: {args.dt}")
     print(f"theta: {args.theta}")
     print(f"Error relativo máximo de energía: {error_maximo:.12e}")
+    if args.tolerancia is not None:
+        print(f"Tolerancia configurada: {args.tolerancia:.12e}")
+        if error_maximo > args.tolerancia:
+            raise SystemExit("FALLO: conservación de energía fuera de tolerancia")
+        print("VALIDACION DE CONSERVACION DE ENERGIA SUPERADA")
 
 
 if __name__ == "__main__":
