@@ -76,17 +76,6 @@ def construir_arbol_esencial(particulas, raiz, theta=0.5):
 
     # Los identificadores permiten excluir la interacción consigo misma,
     # incluso cuando el objetivo local es una copia reconstruida del objeto.
-    mapa_ids = {}
-    for p in particulas:
-        mapa_ids[int(p.identificador)] = p
-
-    # Recoger referencias de partículas de todas las hojas fuente necesarias.
-    particulas_hoja = {}
-    for nodo in _recorrer_nodos(raiz):
-        if id(nodo) in hojas_necesarias:
-            for p in nodo.particulas:
-                particulas_hoja[int(p.identificador)] = p
-
     actual = 0
     while actual < len(nodos):
         nodo = nodos[actual]
@@ -129,16 +118,6 @@ def construir_arbol_esencial(particulas, raiz, theta=0.5):
         "masas_particulas": np.asarray(masas_hoja, dtype=np.float64),
         "ids_particulas": np.asarray(ids_hoja, dtype=np.int64),
     }
-
-
-def _recorrer_nodos(raiz):
-    pendientes = [raiz]
-    while pendientes:
-        nodo = pendientes.pop()
-        yield nodo
-        for hijo in nodo.hijos:
-            if hijo is not None:
-                pendientes.append(hijo)
 
 
 
