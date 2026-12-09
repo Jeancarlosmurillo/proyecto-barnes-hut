@@ -129,6 +129,10 @@ La rama `auditoria-y-correcciones` se validó mediante GitHub Actions en el comm
 
 Estos resultados acreditan pruebas funcionales pequeñas y automatizadas. **No son una campaña de rendimiento oficial** ni demuestran escalabilidad en hardware del estudiante. Los tiempos breves de CI se consideran diagnósticos, no benchmarks.
 
+### Conservación de energía Python secuencial
+
+Se añadió a CI la ejecución de `pruebas.medir_conservacion_energia` con 100 partículas, 100 pasos, dt=0.001 y theta=0.5. La medición previa registró un error relativo máximo de **2.789604458206e-05**. Se incorporó al script una opción `--tolerancia` para convertir el resultado en una comprobación explícita; el workflow aplica 1e-4 para esta configuración concreta. Esta tolerancia es un criterio de prueba de esa configuración, no una garantía universal para otros tamaños, pasos o valores de theta.
+
 ### Validación adicional: energía OpenMP y benchmark exploratorio
 
 Se agregó `c_openmp/prueba_energia_omp.c` al workflow. En una prueba con 64 partículas, 100 pasos, dt=1e-4, theta=0 y cuatro hilos, el error relativo máximo de energía total fue **3.890332e-11**. La prueba tiene un umbral de aceptación de 5e-5 y fue superada.
