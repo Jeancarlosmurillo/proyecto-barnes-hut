@@ -69,3 +69,5 @@ jobs:
           /tmp/prueba_integrador_omp
           gcc -std=c11 -Wall -Wextra -O2 -fopenmp prueba_energia_omp.c octree_omp.c octree.c gravedad.c gravedad_omp.c integrador.c integrador_omp.c -lm -o /tmp/prueba_energia_omp
           /tmp/prueba_energia_omp
+          gcc -std=c11 -Wall -Wextra -O2 -fopenmp benchmark_octree_omp.c octree_omp.c octree.c -lm -o /tmp/benchmark_octree_omp
+          /tmp/benchmark_octree_omp 1
