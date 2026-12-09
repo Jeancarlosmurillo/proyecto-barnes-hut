@@ -87,3 +87,6 @@ Pruebas automatizadas en CI:
 Se incorporó `c_openmp/prueba_energia_omp.c`: 64 partículas, 100 pasos, dt=1e-4, theta=0 y cuatro hilos. Calcula energía cinética y potencial con el mismo suavizado epsilon del integrador. En CI el error relativo máximo observado fue 3.890332e-11, menor que el límite de prueba 5e-5.
 
 El benchmark `benchmark_octree_omp.c` también se ejecutó en CI con una repetición para cada tamaño (20k, 50k, 100k y 200k), obteniendo speedups de construcción entre 1.25x y 1.80x según el tamaño y número de hilos. Son datos exploratorios de una máquina virtual compartida, no una campaña estadística ni una predicción del rendimiento en el equipo objetivo. La campaña oficial debe usar al menos tres repeticiones y registrar el hardware.
+
+
+En CI se ejecutó una campaña de construcción con tres repeticiones por tamaño y 1/2/4/8 hilos. Speedups medios reportados por el programa: N=20k: 1.063x, 1.047x, 1.109x, 0.987x; N=50k: 1.132x, 1.303x, 1.273x, 1.206x; N=100k: 1.277x, 1.400x, 1.503x, 1.514x; N=200k: 1.300x, 1.415x, 1.537x, 1.571x. El job también pasó una ejecución de los casos límite bajo AddressSanitizer y UndefinedBehaviorSanitizer. Estos datos provienen de una máquina virtual compartida de CI, por lo que no reemplazan la campaña en el equipo objetivo.
