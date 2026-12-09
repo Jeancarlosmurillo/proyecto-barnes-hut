@@ -105,3 +105,13 @@ Las pruebas nuevas están agregadas al repositorio, pero no se registran como su
 Se agregó `mpi/arbol_esencial.py` con un constructor de representación compacta por conjunto de partículas objetivo y una rutina de cálculo de aceleraciones sobre ella. También se agregó `pruebas/test_arbol_esencial.py`, que compara el resultado con el recorrido sobre el octree global para varios valores de theta y un caso de partículas coincidentes.
 
 Estas pruebas están escritas, pero no se han ejecutado en el entorno del proyecto. El prototipo todavía no está conectado al transporte MPI ni al integrador: el árbol fuente se construye centralmente y falta generar/enviar un payload independiente a cada rank. Por tanto, no se declara aún cumplimiento del requisito de árbol esencial distribuido.
+
+
+### Actualización: servicio MPI y simulación con árbol esencial
+
+Se agregaron:
+
+- `mpi/servicio_arbol_esencial.py`: reúne temporalmente los bloques locales en el rank raíz, genera un payload esencial independiente por rank y distribuye esos payloads con `scatter`. Incluye repartición Morton después del drift.
+- `mpi/simulacion_mpi_esencial.py`: integra kick-drift-kick y ofrece comparación final contra el integrador secuencial.
+
+El rank raíz todavía construye el octree global y prepara todos los payloads; por tanto, esta versión evita replicar el octree completo en todos los ranks, pero mantiene un cuello de botella central. No se declara todavía escalabilidad MPI completa ni conformidad final. La ejecución en WSL con varios ranks y las pruebas numéricas siguen pendientes.
