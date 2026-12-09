@@ -8,7 +8,7 @@ import numpy as np
 from mpi4py import MPI
 
 from base.generador import generar_particulas
-from mpi.distribucion_morton import distribuir_particulas_morton
+from mpi.distribucion_morton import (\n    distribuir_particulas_morton,\n    empaquetar_particulas,\n)
 from mpi.particion_morton import particionar_por_morton
 
 
