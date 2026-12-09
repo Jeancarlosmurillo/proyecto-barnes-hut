@@ -53,11 +53,13 @@ jobs:
         working-directory: c_openmp
         run: |
           gcc --version
+          gcc -std=c11 -Wall -Wextra -O2 -fopenmp prueba_octree_omp.c octree_omp.c octree.c gravedad.c -lm -o /tmp/prueba_octree_omp
+          /tmp/prueba_octree_omp
           gcc -std=c11 -Wall -Wextra -O2 -fopenmp prueba_octree.c octree.c -lm -o /tmp/prueba_octree
           /tmp/prueba_octree
           gcc -std=c11 -Wall -Wextra -O2 -fopenmp prueba_validacion.c octree.c gravedad.c -lm -o /tmp/prueba_validacion
           /tmp/prueba_validacion
           gcc -std=c11 -Wall -Wextra -O2 -fopenmp prueba_gravedad_omp.c octree.c gravedad.c gravedad_omp.c -lm -o /tmp/prueba_gravedad_omp
           /tmp/prueba_gravedad_omp
-          gcc -std=c11 -Wall -Wextra -O2 -fopenmp prueba_integrador_omp.c octree.c gravedad.c gravedad_omp.c integrador.c integrador_omp.c -lm -o /tmp/prueba_integrador_omp
+          gcc -std=c11 -Wall -Wextra -O2 -fopenmp prueba_integrador_omp.c octree_omp.c octree.c gravedad.c gravedad_omp.c integrador.c integrador_omp.c -lm -o /tmp/prueba_integrador_omp
           /tmp/prueba_integrador_omp
