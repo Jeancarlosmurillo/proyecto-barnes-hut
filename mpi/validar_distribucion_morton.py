@@ -8,7 +8,7 @@ import numpy as np
 from mpi4py import MPI
 
 from base.generador import generar_particulas
-from mpi.distribucion_morton import (\n    distribuir_particulas_morton,\n    empaquetar_particulas,\n)
+from mpi.distribucion_morton import distribuir_particulas_morton, empaquetar_particulas
 from mpi.particion_morton import particionar_por_morton
 
 
@@ -22,30 +22,19 @@ def main():
     if args.particulas < 1:
         parser.error("--particulas debe ser mayor que cero")
 
-    originales = (
-        generar_particulas(args.particulas, semilla=42)
-        if rank == 0 else None
-    )
-    locales, conteos, desplazamientos = distribuir_particulas_morton(
-        comm, originales
-    )
+    originales = generar_particulas(args.particulas, semilla=42) if rank == 0 else None
+    locales, conteos, desplazamientos = distribuir_particulas_morton(comm, originales)
     ids_locales = [p.identificador for p in locales]
     ids_por_rank = comm.gather(ids_locales, root=0)
-    masas_locales = sum(p.masa for p in locales)
-    masa_total = comm.reduce(masas_locales, op=MPI.SUM, root=0)
+    masa_local = sum(p.masa for p in locales)
+    masa_total = comm.reduce(masa_local, op=MPI.SUM, root=0)
 
     if rank == 0:
         ids_recibidos = [ident for bloque in ids_por_rank for ident in bloque]
-        datos, ids = __import__(
-            "mpi.distribucion_morton", fromlist=["empaquetar_particulas"]
-        ).empaquetar_particulas(originales)
-        indices, conteos_ref, offsets_ref = particionar_por_morton(
-            datos[:, :3], procesos
-        )
+        datos, ids = empaquetar_particulas(originales)
+        indices, conteos_ref, offsets_ref = particionar_por_morton(datos[:, :3], procesos)
         ids_esperados = ids[indices].tolist()
-        assert ids_recibidos == ids_esperados, (
-            "Los identificadores no conservan el orden Morton global"
-        )
+        assert ids_recibidos == ids_esperados, "Orden Morton global incorrecto"
         assert len(ids_recibidos) == args.particulas
         assert len(set(ids_recibidos)) == args.particulas
         assert np.array_equal(conteos, conteos_ref)
