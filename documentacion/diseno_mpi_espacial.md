@@ -1,6 +1,6 @@
 # Diseño de MPI con particionamiento espacial y árbol esencial
 
-Estado: diseño técnico previo a implementación  
+Estado: prototipo Morton + árbol esencial implementado; escalabilidad distribuida pendiente  
 Rama: `auditoria-y-correcciones`  
 Base: requisitos del enunciado oficial del proyecto.
 
@@ -130,4 +130,22 @@ Comando de validación previsto:
 mpirun -np 4 python -m mpi.simulacion_mpi_esencial --particulas 1000 --pasos 10
 ```
 
-La ejecución real y la comparación numérica siguen pendientes.
+La validación automatizada ya se ejecutó en GitHub Actions con cuatro procesos: distribución Morton y simulación MPI (200 partículas, dos pasos) superadas. El error máximo de posición fue 0 y el de velocidad 4.34e-18 frente a la referencia secuencial en esa configuración. Esta prueba funcional pequeña no acredita escalabilidad ni sustituye campañas con 1, 2, 4 y 8 ranks.
+
+
+## 9. Validación ejecutada y limitaciones vigentes
+
+En la ejecución CI asociada a la rama `auditoria-y-correcciones` se obtuvieron estos resultados:
+
+- Suite Python: 23 pruebas aprobadas.
+- Distribución Morton: ejecución con cuatro procesos superada.
+- Simulación con árbol esencial: ejecución con cuatro procesos, 200 partículas y dos pasos superada; error máximo de posición 0 y de velocidad 4.34e-18.
+
+Limitaciones que siguen abiertas:
+
+- Rank 0 reúne los bloques de partículas, construye el octree global y construye todos los payloads esenciales. Los otros ranks no reciben el octree completo, pero la construcción y el empaquetado siguen centralizados.
+- La migración/repartición después del drift vuelve a reunir el conjunto global en la raíz.
+- No se han registrado bytes comunicados, solicitudes remotas, tiempo por fase ni escalabilidad de 1/2/4/8 ranks.
+- La comparación validada es una configuración pequeña de CI; falta probar tamaños grandes y distribuciones adversas.
+
+La siguiente fase debe descentralizar los resúmenes/propiedad de nodos y el refinamiento remoto, medir comunicación y cómputo por separado y validar con más ranks que núcleos. Hasta entonces, describir esta versión como **prototipo MPI espacial funcional**, no como implementación MPI escalable terminada.
