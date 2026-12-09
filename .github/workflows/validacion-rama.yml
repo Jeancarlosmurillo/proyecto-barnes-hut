@@ -69,5 +69,7 @@ jobs:
           /tmp/prueba_integrador_omp
           gcc -std=c11 -Wall -Wextra -O2 -fopenmp prueba_energia_omp.c octree_omp.c octree.c gravedad.c gravedad_omp.c integrador.c integrador_omp.c -lm -o /tmp/prueba_energia_omp
           /tmp/prueba_energia_omp
+          gcc -std=c11 -Wall -Wextra -O1 -g -fopenmp -fsanitize=address,undefined -fno-omit-frame-pointer prueba_octree_omp_casos.c octree_omp.c octree.c gravedad.c gravedad_omp.c -lm -o /tmp/prueba_octree_omp_san
+          ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 /tmp/prueba_octree_omp_san
           gcc -std=c11 -Wall -Wextra -O2 -fopenmp benchmark_octree_omp.c octree_omp.c octree.c -lm -o /tmp/benchmark_octree_omp
-          /tmp/benchmark_octree_omp 1
+          /tmp/benchmark_octree_omp 3
