@@ -30,6 +30,7 @@ def construir_arbol_esencial(particulas, raiz, theta=0.5):
 
     seleccionados = set()
     terminales_agregados = set()
+    nodos_abiertos = set()
     hojas_necesarias = set()
 
     for objetivo in particulas:
@@ -62,9 +63,13 @@ def construir_arbol_esencial(particulas, raiz, theta=0.5):
             if acepta:
                 terminales_agregados.add(id(nodo))
             else:
+                nodos_abiertos.add(id(nodo))
                 for hijo in nodo.hijos:
                     if hijo is not None:
                         pendientes.append(hijo)
+
+    # Un nodo solo puede quedar agregado si ningún objetivo local necesitó abrirlo.
+    terminales_agregados.difference_update(nodos_abiertos)
 
     # Construir un arreglo compacto en recorrido por niveles. Los hijos que
     # no pertenecen a la unión necesaria quedan marcados como inexistentes.
