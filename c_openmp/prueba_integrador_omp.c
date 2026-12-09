@@ -15,18 +15,22 @@
 
 int main(void) {
     const double dt = 0.001;
-    /* theta=0 permite comparar ambos integradores con fuerza directa exacta,\n       sin diferencias por la agrupacion aproximada de los octrees. */\n    const double theta = 0.0;
+    /* theta=0 permite comparar ambos integradores con fuerza directa exacta,
+       sin diferencias por la agrupacion aproximada de los octrees. */
+    const double theta = 0.0;
     const double G = 1.0;
     const double epsilon = 0.01;
 
-    printf("=== VALIDACION LEAPFROG OPENMP ===\n");
+    printf("=== VALIDACION LEAPFROG OPENMP ===
+");
 
     Particula *original = calloc(N, sizeof(Particula));
     Particula *secuencial = calloc(N, sizeof(Particula));
     Particula *paralela = calloc(N, sizeof(Particula));
 
     if (!original || !secuencial || !paralela) {
-        printf("Error reservando memoria\n");
+        printf("Error reservando memoria
+");
         free(original);
         free(secuencial);
         free(paralela);
@@ -55,7 +59,8 @@ int main(void) {
         if (!paso_leapfrog_c(
             secuencial, N, dt, theta, G, epsilon
         )) {
-            printf("Error en simulacion secuencial\n");
+            printf("Error en simulacion secuencial
+");
             free(original);
             free(secuencial);
             free(paralela);
@@ -65,10 +70,13 @@ int main(void) {
 
     double tiempo_secuencial = omp_get_wtime() - inicio;
 
-    printf("Particulas: %d\n", N);
-    printf("Pasos: %d\n", PASOS);
+    printf("Particulas: %d
+", N);
+    printf("Pasos: %d
+", PASOS);
     printf(
-        "Tiempo secuencial: %.6f s\n",
+        "Tiempo secuencial: %.6f s
+",
         tiempo_secuencial
     );
 
@@ -99,7 +107,8 @@ int main(void) {
         double tiempo = omp_get_wtime() - inicio;
 
         if (!ejecucion_ok) {
-            printf("Error usando %d hilos\n", hilos);
+            printf("Error usando %d hilos
+", hilos);
             correcto = 0;
             continue;
         }
@@ -136,7 +145,8 @@ int main(void) {
 
         printf(
             "%d hilos | Tiempo: %.6f s | "
-            "Error maximo: %.12e\n",
+            "Error maximo: %.12e
+",
             hilos, tiempo, error_maximo
         );
 
@@ -150,10 +160,12 @@ int main(void) {
     free(paralela);
 
     if (!correcto) {
-        printf("VALIDACION LEAPFROG OPENMP FALLIDA\n");
+        printf("VALIDACION LEAPFROG OPENMP FALLIDA
+");
         return 1;
     }
 
-    printf("VALIDACION LEAPFROG OPENMP SUPERADA\n");
+    printf("VALIDACION LEAPFROG OPENMP SUPERADA
+");
     return 0;
 }
