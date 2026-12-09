@@ -14,9 +14,9 @@ Revisión estática de los archivos presentes en `main` al crear esta rama. Esta
 |---|---|---|
 | Python secuencial | Parcialmente conforme | Hay generación, octree, Barnes-Hut, leapfrog y cálculo de energía. Falta evidencia sistemática de conservación de energía y campañas de tamaño exigido. |
 | Python multiprocessing | Parcialmente conforme | Existe representación plana y uso de memoria compartida. Debe verificarse el comportamiento multiplataforma y la medición con 1, 2, 4 y 8 procesos. |
-| MPI | No conforme al requisito de distribución espacial | Las versiones inspeccionadas difunden el árbol completo o todos sus arreglos a cada rank mediante `bcast/Bcast`. El enunciado exige particionamiento espacial y entrega selectiva de información remota, sin replicar el árbol completo. |
-| C/OpenMP | No conforme al requisito de construcción paralela | `construir_octree()` inserta las partículas con un bucle secuencial. El cálculo de aceleraciones y partes del integrador sí usan OpenMP. |
-| CUDA | No incorporado en la rama | El árbol de archivos de la rama no contiene carpeta ni fuentes CUDA ni notebook. Los resultados de sesiones anteriores de Colab no están versionados aquí. |
+| MPI | Parcial; prototipo funcional validado | Distribución Morton, payload esencial por rank y leapfrog MPI pasan CI. La raíz reúne partículas, construye el árbol global y prepara todos los payloads; falta distribuir esa construcción y medir comunicación/escalabilidad. |
+| C/OpenMP | Parcial; construcción paralela funcional | Se añadió construcción Morton, cálculo paralelo de claves y tareas OpenMP por subárbol; pruebas estructurales, fuerzas theta=0, casos límite e integrador pasan CI. El ordenamiento `qsort` sigue siendo secuencial y falta benchmark repetido y análisis de escalabilidad. |
+| CUDA | No incorporado | No hay fuentes CUDA ni notebook versionados. Falta reconstruir e integrar la implementación exigida y validarla en GPU. |
 
 ## Evidencia por requisito
 
@@ -115,3 +115,27 @@ Se agregaron:
 - `mpi/simulacion_mpi_esencial.py`: integra kick-drift-kick y ofrece comparación final contra el integrador secuencial.
 
 El rank raíz todavía construye el octree global y prepara todos los payloads; por tanto, esta versión evita replicar el octree completo en todos los ranks, pero mantiene un cuello de botella central. No se declara todavía escalabilidad MPI completa ni conformidad final. La ejecución en WSL con varios ranks y las pruebas numéricas siguen pendientes.
+
+
+## Actualización de auditoría: validación automatizada del 9 de diciembre de 2026
+
+La rama `auditoria-y-correcciones` se validó mediante GitHub Actions en el commit `601f8860b4259594faa3e739464c6b1c305733d1`. La ejecución terminó con ambos jobs exitosos:
+
+- Python/MPI: 23 pruebas de pytest aprobadas; distribución Morton con cuatro procesos superada; simulación MPI con cuatro procesos superada. En la prueba CI de 200 partículas y dos pasos, el error máximo de posición fue 0 y el de velocidad fue aproximadamente 4.34e-18.
+- C/OpenMP: compilación con GCC 15.2 y ejecución de las pruebas del octree secuencial, validación Barnes-Hut, gravedad OpenMP e integrador leapfrog.
+- Constructor paralelo: para 2.048 partículas, 1, 2, 4 y 8 hilos conservaron 2.048 partículas en hojas, masa total exacta, error de centro de masa 5.551e-17 y error de fuerza 0.
+- Casos límite del constructor OpenMP: partículas coincidentes, fronteras de octantes y cúmulo concentrado; los cuatro conteos de hilos pasaron. El máximo error de fuerza observado fue 6.51e-19.
+- Integrador leapfrog OpenMP: 100 partículas, 20 pasos, 1, 2, 4 y 8 hilos; error máximo de estado 0 en esta prueba.
+
+Estos resultados acreditan pruebas funcionales pequeñas y automatizadas. **No son una campaña de rendimiento oficial** ni demuestran escalabilidad en hardware del estudiante. Los tiempos breves de CI se consideran diagnósticos, no benchmarks.
+
+## Estado actualizado y pendientes de entrega
+
+1. **Python secuencial:** ampliar la evidencia de conservación de energía con parámetros y tolerancias justificadas y campañas representativas.
+2. **Multiprocessing:** reproducir las mediciones con repeticiones, documentar el hardware y validar los tamaños del enunciado.
+3. **MPI:** el prototipo probado evita enviar el árbol completo a cada rank, pero la raíz reúne el conjunto global y construye el árbol/payloads. Falta descentralizar construcción e intercambio remoto y medir bytes, tiempos por fase y escalabilidad 1/2/4/8 ranks.
+4. **C/OpenMP:** el constructor Morton ya ejecuta tareas OpenMP en subárboles y sus pruebas funcionales pasan. La ordenación `qsort` es secuencial; falta medir por separado generación de claves, ordenamiento, construcción y fuerzas, y ejecutar el benchmark de 20k a 200k con varias repeticiones. Falta también evidencia de ausencia de carreras con herramienta adecuada.
+5. **CUDA:** continúa pendiente; no hay implementación ni notebook versionados ni validación en GPU/compute-sanitizer.
+6. **Entrega:** falta completar campañas, consolidar resultados verificables, actualizar el informe de máximo seis páginas y preparar una demostración offline que se haya probado.
+
+Por tanto, el proyecto **no se declara listo para entrega** en esta fecha. La rama contiene avances y pruebas aprobadas, pero siguen abiertos requisitos obligatorios del enunciado, especialmente CUDA y la escalabilidad MPI.
