@@ -6,6 +6,7 @@
 #include <omp.h>
 
 #include "octree.h"
+#include "octree_omp.h"
 #include "gravedad_omp.h"
 
 
@@ -38,8 +39,8 @@ int paso_leapfrog_omp(
     }
 
     // Primera construccion del octree.
-    NodoOctree *arbol = construir_octree(
-        particulas, cantidad
+    NodoOctree *arbol = construir_octree_omp(
+        particulas, cantidad, hilos
     );
 
     if (arbol == NULL) {
