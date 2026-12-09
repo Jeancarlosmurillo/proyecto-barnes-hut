@@ -3,3 +3,16 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .ipynb_checkpoints/
+
+# Ejecutables compilados localmente (conservar los fuentes .c)
+c_openmp/prueba_gravedad
+c_openmp/prueba_gravedad_omp
+c_openmp/prueba_integrador
+c_openmp/prueba_integrador_omp
+c_openmp/prueba_octree
+c_openmp/prueba_openmp
+c_openmp/prueba_particulas
+c_openmp/prueba_rendimiento_20000
+c_openmp/prueba_rendimiento_omp
+c_openmp/prueba_validacion
+c_openmp/benchmark_octree_omp
