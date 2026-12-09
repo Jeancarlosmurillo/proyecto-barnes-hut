@@ -158,3 +158,33 @@ Estos valores son una única repetición de una máquina virtual de CI. Sirven p
 6. **Entrega:** falta completar campañas, consolidar resultados verificables, actualizar el informe de máximo seis páginas y preparar una demostración offline que se haya probado.
 
 Por tanto, el proyecto **no se declara listo para entrega** en esta fecha. La rama contiene avances y pruebas aprobadas, pero siguen abiertos requisitos obligatorios del enunciado, especialmente CUDA y la escalabilidad MPI.
+
+
+## Revisión del notebook CUDA recuperado
+
+Fecha de revisión: 2026-12-08  
+Archivo aportado: Barnes_Hut_CUDA.ipynb (54 celdas de código; metadatos de Colab indican GPU T4).
+
+Se recuperó el notebook original del usuario y se inspeccionaron sus celdas, código y salidas guardadas. El material contiene:
+
+- Pruebas iniciales de disponibilidad de GPU, compilador nvcc y ejecución de un kernel CUDA.
+- Estructuras de partículas y cálculo gravitacional directo en GPU para validación inicial.
+- Un octree 3D construido mediante funciones recursivas en CPU y almacenado en vectores de nodos e índices de hojas.
+- Un kernel CUDA con un hilo por partícula que recorre iterativamente el octree usando una pila local fija.
+- Un integrador Leapfrog que calcula aceleraciones en GPU, pero actualiza velocidades y posiciones en CPU.
+- Una comparación CPU/CUDA guardada para 100 partículas y 20 pasos: error máximo de posición 1.110223024625e-16 y de velocidad 1.776356839400e-15. También hay una prueba de dos partículas y 100 pasos que imprime la conservación del momento lineal en X.
+
+### Limitaciones observadas en el notebook
+
+1. La construcción del octree ocurre en CPU; no existe construcción del árbol en GPU.
+2. No se observa ordenamiento de partículas por clave espacial antes del recorrido ni un árbol aplanado diseñado para acceso coalescente.
+3. El recorrido es iterativo, pero usa una pila local por hilo de tamaño fijo (TAM_PILA=256); debe probarse el límite y el comportamiento de desbordamiento.
+4. El integrador realiza Kick y Drift en CPU y transfiere datos entre host y dispositivo en cada cálculo de aceleraciones.
+5. No hay mediciones separadas con cudaEvent para construcción, ordenamiento, transferencia, recorrido e integración.
+6. No hay evidencia guardada de ejecución de compute-sanitizer, ni campañas reproducibles para 20.000–200.000 partículas.
+7. La celda de compilación de validacion_cuda.cu registró inicialmente un error por redefinición de main; luego se separaron bibliotecas sin main y la ejecución posterior de la validación CPU/CUDA sí produjo los errores indicados arriba.
+8. El notebook incluye una celda que genera una variante de 1.000 partículas, pero no contiene evidencia de que esa variante se haya compilado y ejecutado correctamente.
+
+### Estado tras la recuperación
+
+El notebook ya no se considera perdido: está disponible como fuente de recuperación en la conversación. Sin embargo, no se declara CUDA incorporado al repositorio ni conforme al enunciado. En la rama auditada aún no hay fuentes CUDA versionadas. El siguiente trabajo es separar y corregir las fuentes recuperadas, convertirlas en una implementación reproducible dentro de cuda/, añadir pruebas y temporización por fase, y ejecutar la validación real en una GPU Colab compatible. La etiqueta T4 en los metadatos del notebook y las salidas guardadas no sustituyen una nueva ejecución reproducible.
