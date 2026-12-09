@@ -129,6 +129,21 @@ La rama `auditoria-y-correcciones` se validó mediante GitHub Actions en el comm
 
 Estos resultados acreditan pruebas funcionales pequeñas y automatizadas. **No son una campaña de rendimiento oficial** ni demuestran escalabilidad en hardware del estudiante. Los tiempos breves de CI se consideran diagnósticos, no benchmarks.
 
+### Validación adicional: energía OpenMP y benchmark exploratorio
+
+Se agregó `c_openmp/prueba_energia_omp.c` al workflow. En una prueba con 64 partículas, 100 pasos, dt=1e-4, theta=0 y cuatro hilos, el error relativo máximo de energía total fue **3.890332e-11**. La prueba tiene un umbral de aceptación de 5e-5 y fue superada.
+
+También se ejecutó `benchmark_octree_omp` como smoke test de CI, con una repetición por tamaño. Resultados del runner de GitHub Actions (no extrapolables al equipo local):
+
+| N | Secuencial (s) | OMP 1 | OMP 2 | OMP 4 | OMP 8 |
+|---:|---:|---:|---:|---:|---:|
+| 20.000 | 0.006126 | 1.552x | 1.661x | 1.383x | 1.430x |
+| 50.000 | 0.015243 | 1.322x | 1.399x | 1.251x | 1.353x |
+| 100.000 | 0.034431 | 1.494x | 1.640x | 1.556x | 1.696x |
+| 200.000 | 0.078779 | 1.593x | 1.803x | 1.740x | 1.797x |
+
+Estos valores son una única repetición de una máquina virtual de CI. Sirven para comprobar que el benchmark compila, cubre el rango de tamaños solicitado y produce mediciones, pero **no son resultados oficiales**: se necesitan al menos tres repeticiones en el hardware objetivo y metadatos completos del procesador/compilador.
+
 ## Estado actualizado y pendientes de entrega
 
 1. **Python secuencial:** ampliar la evidencia de conservación de energía con parámetros y tolerancias justificadas y campañas representativas.
