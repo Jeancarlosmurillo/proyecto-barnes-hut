@@ -15,7 +15,7 @@
 
 int main(void) {
     const double dt = 0.001;
-    const double theta = 0.5;
+    /* theta=0 permite comparar ambos integradores con fuerza directa exacta,\n       sin diferencias por la agrupacion aproximada de los octrees. */\n    const double theta = 0.0;
     const double G = 1.0;
     const double epsilon = 0.01;
 
