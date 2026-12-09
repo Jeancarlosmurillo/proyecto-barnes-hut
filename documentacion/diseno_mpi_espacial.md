@@ -100,3 +100,16 @@ La implementación MPI solo se considerará conforme cuando:
 4. La comunicación y el cálculo se midan por separado.
 5. Se documenten resultados para 1, 2, 4 y 8 ranks y el comportamiento con más procesos que núcleos físicos.
 6. Se prueben distribuciones no uniformes que desafíen el balanceo de carga.
+
+
+## 7. Prototipo de árbol esencial compacto
+
+Se añadió `mpi/arbol_esencial.py` como primera implementación del núcleo de selección:
+
+- Recibe el octree fuente global y el conjunto de partículas objetivo de un rank.
+- Recorre el criterio de apertura para cada objetivo y calcula la unión de nodos requeridos.
+- Conserva los resúmenes de masa/centro de masa de nodos aceptados.
+- Conserva las hojas que al menos un objetivo necesita abrir, con posiciones, masas e identificadores globales.
+- Aplana la unión en arreglos NumPy y ofrece un recorrido gravitacional sobre esa representación.
+
+Este prototipo permite comprobar la semántica de un árbol esencial por conjunto de objetivos. Aún no constituye la implementación MPI distribuida final: la construcción del octree fuente sigue siendo centralizada en el proceso que invoque el constructor, y falta transportar payloads distintos por rank, integrar la migración de partículas y conectar el cálculo al integrador leapfrog distribuido. La reducción de datos transmitidos debe medirse antes de afirmar una mejora de comunicación.
