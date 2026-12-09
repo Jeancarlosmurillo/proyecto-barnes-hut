@@ -50,7 +50,7 @@ static uint64_t calcular_clave_morton(
         if (normalizada > 1.0) normalizada = 1.0;
 
         uint64_t cuantizada = (uint64_t)(
-            normalizada * (double)MAX_CLAVE
+            normalizada * (double)(1ULL << BITS_MORTON)
         );
 
         if (cuantizada > MAX_CLAVE) cuantizada = MAX_CLAVE;
