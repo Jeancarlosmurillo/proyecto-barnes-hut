@@ -72,7 +72,7 @@ int paso_leapfrog_omp(
     }
 
     // Reconstruccion con posiciones actualizadas.
-    arbol = construir_octree(particulas, cantidad);
+    arbol = construir_octree_omp(particulas, cantidad, hilos);
 
     if (arbol == NULL) {
         free(aceleraciones);
