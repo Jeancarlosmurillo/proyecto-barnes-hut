@@ -113,3 +113,21 @@ Se añadió `mpi/arbol_esencial.py` como primera implementación del núcleo de 
 - Aplana la unión en arreglos NumPy y ofrece un recorrido gravitacional sobre esa representación.
 
 Este prototipo permite comprobar la semántica de un árbol esencial por conjunto de objetivos. Aún no constituye la implementación MPI distribuida final: la construcción del octree fuente sigue siendo centralizada en el proceso que invoque el constructor, y falta transportar payloads distintos por rank, integrar la migración de partículas y conectar el cálculo al integrador leapfrog distribuido. La reducción de datos transmitidos debe medirse antes de afirmar una mejora de comunicación.
+
+
+## 8. Transporte de payloads esenciales e integración leapfrog (prototipo)
+
+Se añadieron dos módulos:
+
+- `mpi/servicio_arbol_esencial.py`: reúne temporalmente los bloques de partículas en el rank raíz, reconstruye el octree fuente y genera un payload esencial diferente para cada rank. Los payloads se distribuyen mediante `scatter`; cada proceso recorre solo el suyo. También incluye recolección y repartición Morton tras el drift.
+- `mpi/simulacion_mpi_esencial.py`: integra kick-drift-kick distribuido. Después del drift se reúnen y reparten nuevamente las partículas por Morton, evitando que un rank conserve partículas fuera de su partición espacial.
+
+La implementación evita transmitir el octree completo a todos los procesos, pero todavía centraliza la construcción del árbol fuente y la preparación de todos los payloads en rank 0. Por ello debe tratarse como prototipo funcional de comunicación selectiva, no como solución MPI escalable definitiva. La siguiente mejora debe distribuir la construcción/resúmenes del árbol entre propietarios y atender refinamientos remotos sin reunir todas las partículas en el proceso raíz.
+
+Comando de validación previsto:
+
+```bash
+mpirun -np 4 python -m mpi.simulacion_mpi_esencial --particulas 1000 --pasos 10
+```
+
+La ejecución real y la comparación numérica siguen pendientes.
