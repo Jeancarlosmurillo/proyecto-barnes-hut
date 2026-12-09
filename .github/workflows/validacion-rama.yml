@@ -1,0 +1,55 @@
+name: Validacion de rama de auditoria
+
+on:
+  push:
+    branches:
+      - auditoria-y-correcciones
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas-python-mpi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Obtener repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Instalar Open MPI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openmpi-bin libopenmpi-dev
+
+      - name: Instalar dependencias Python
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt mpi4py
+
+      - name: Ejecutar pruebas unitarias
+        run: python -m pytest pruebas -v
+
+      - name: Validar distribucion Morton con cuatro procesos
+        run: mpirun --oversubscribe -np 4 python -m mpi.validar_distribucion_morton --particulas 1000
+
+      - name: Validar simulacion MPI con cuatro procesos
+        run: mpirun --oversubscribe -np 4 python -m mpi.simulacion_mpi_esencial --particulas 200 --pasos 2
+
+  compilacion-c-openmp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Obtener repositorio
+        uses: actions/checkout@v4
+
+      - name: Compilar archivos C con OpenMP
+        run: |
+          gcc --version
+          gcc -std=c11 -Wall -Wextra -fopenmp -fsyntax-only c_openmp/*.c
