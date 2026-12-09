@@ -42,14 +42,22 @@ jobs:
       - name: Validar simulacion MPI con cuatro procesos
         run: mpirun --oversubscribe -np 4 python -m mpi.simulacion_mpi_esencial --particulas 200 --pasos 2
 
-  compilacion-c-openmp:
+  pruebas-c-openmp:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Obtener repositorio
         uses: actions/checkout@v4
 
-      - name: Compilar archivos C con OpenMP
+      - name: Compilar y ejecutar pruebas C
+        working-directory: c_openmp
         run: |
           gcc --version
-          gcc -std=c11 -Wall -Wextra -fopenmp -fsyntax-only c_openmp/*.c
+          gcc -std=c11 -Wall -Wextra -O2 -fopenmp prueba_octree.c octree.c -lm -o /tmp/prueba_octree
+          /tmp/prueba_octree
+          gcc -std=c11 -Wall -Wextra -O2 -fopenmp prueba_validacion.c octree.c gravedad.c -lm -o /tmp/prueba_validacion
+          /tmp/prueba_validacion
+          gcc -std=c11 -Wall -Wextra -O2 -fopenmp prueba_gravedad_omp.c octree.c gravedad.c gravedad_omp.c -lm -o /tmp/prueba_gravedad_omp
+          /tmp/prueba_gravedad_omp
+          gcc -std=c11 -Wall -Wextra -O2 -fopenmp prueba_integrador_omp.c octree.c gravedad.c gravedad_omp.c integrador.c integrador_omp.c -lm -o /tmp/prueba_integrador_omp
+          /tmp/prueba_integrador_omp
