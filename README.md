@@ -10,7 +10,7 @@ Proyecto académico de simulación gravitacional 3D mediante el algoritmo Barnes
 | Python multiprocessing | Implementado; existen validaciones y mediciones históricas que deben reproducirse para el informe final. |
 | MPI | Prototipo Morton + árbol esencial integrado y validado en CI. La construcción del árbol fuente sigue centralizada en rank 0; no se debe presentar como solución MPI escalable final. |
 | C/OpenMP | Construcción Morton del octree con tareas OpenMP, cálculo de fuerzas e integrador leapfrog. Pruebas funcionales automatizadas; falta campaña de rendimiento reproducible. |
-| CUDA | Pendiente de incorporar y validar en GPU compatible. |
+| CUDA | Notebook original recuperado; implementación aún no integrada ni conforme. |
 
 La rama de trabajo de auditoría es `auditoria-y-correcciones`. La rama `main` se mantiene separada.
 
@@ -89,10 +89,11 @@ El workflow `.github/workflows/validacion-rama.yml` ejecuta pruebas Python, dist
 - `documentacion/auditoria_tecnica.md`: estado de conformidad y pendientes frente al enunciado.
 - `documentacion/diseno_mpi_espacial.md`: arquitectura y limitaciones del prototipo MPI.
 - `documentacion/diseno_octree_openmp.md`: diseño de construcción paralela del octree.
+- `documentacion/auditoria_cuda_notebook.md`: inventario técnico del notebook CUDA recuperado, evidencia disponible y brechas pendientes.
 
 ## Alcance pendiente antes de la entrega
 
-1. Completar la implementación CUDA y su notebook probado en GPU, incluyendo temporización por fases y `compute-sanitizer`.
+1. Integrar y corregir el código recuperado de `Barnes_Hut_CUDA.ipynb` en `cuda/`; completar la arquitectura exigida, temporización por fases y `compute-sanitizer` en GPU.
 2. Mejorar MPI para distribuir construcción/resúmenes y evitar centralizar el árbol global en rank 0.
 3. Ejecutar y conservar campañas de rendimiento con repeticiones, hardware, compilador, versiones, semilla y parámetros.
 4. Medir conservación de energía y validar cada implementación con criterios explícitos.
