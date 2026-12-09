@@ -85,3 +85,16 @@ Estos archivos no constituyen aún una campaña completa reproducible: faltan re
 ## Criterio para declarar terminado
 
 No marcar una versión como terminada hasta que: (a) cumpla su requisito de paralelización específico, (b) supere comparación contra referencia directa en casos pequeños, (c) tenga prueba de conservación de energía, y (d) incluya mediciones reproducibles y documentación suficiente para ejecutar y modificar el código sin asistencia externa.
+
+
+## Actualización de avance: distribución Morton inicial
+
+Se incorporaron posteriormente los módulos:
+
+- `mpi/particion_morton.py`: cálculo de claves Morton 3D, ordenamiento determinista y cálculo de bloques balanceados.
+- `mpi/distribucion_morton.py`: empaquetado de partículas en siete columnas, conservación de identificadores y distribución de los bloques ordenados mediante `MPI.Scatterv`.
+- `pruebas/test_particion_morton.py` y `pruebas/test_distribucion_morton.py`: pruebas unitarias de claves, particiones, empaquetado y reconstrucción.
+
+Este avance elimina el reparto puramente por índice en la etapa de distribución inicial, pero **no completa el requisito MPI del enunciado**. La simulación existente aún no consume esta distribución y todavía no existe un protocolo de árbol esencial/interacciones remotas. Por tanto, MPI continúa clasificado como parcialmente corregido y no conforme hasta integrar y validar el cálculo gravitacional distribuido.
+
+Las pruebas nuevas están agregadas al repositorio, pero no se registran como superadas porque esta edición mediante GitHub no ejecuta el entorno MPI del proyecto.
