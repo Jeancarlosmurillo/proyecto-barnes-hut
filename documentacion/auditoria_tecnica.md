@@ -98,3 +98,10 @@ Se incorporaron posteriormente los módulos:
 Este avance elimina el reparto puramente por índice en la etapa de distribución inicial, pero **no completa el requisito MPI del enunciado**. La simulación existente aún no consume esta distribución y todavía no existe un protocolo de árbol esencial/interacciones remotas. Por tanto, MPI continúa clasificado como parcialmente corregido y no conforme hasta integrar y validar el cálculo gravitacional distribuido.
 
 Las pruebas nuevas están agregadas al repositorio, pero no se registran como superadas porque esta edición mediante GitHub no ejecuta el entorno MPI del proyecto.
+
+
+### Actualización: prototipo de árbol esencial
+
+Se agregó `mpi/arbol_esencial.py` con un constructor de representación compacta por conjunto de partículas objetivo y una rutina de cálculo de aceleraciones sobre ella. También se agregó `pruebas/test_arbol_esencial.py`, que compara el resultado con el recorrido sobre el octree global para varios valores de theta y un caso de partículas coincidentes.
+
+Estas pruebas están escritas, pero no se han ejecutado en el entorno del proyecto. El prototipo todavía no está conectado al transporte MPI ni al integrador: el árbol fuente se construye centralmente y falta generar/enviar un payload independiente a cada rank. Por tanto, no se declara aún cumplimiento del requisito de árbol esencial distribuido.
