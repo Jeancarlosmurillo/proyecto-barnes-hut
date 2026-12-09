@@ -11,9 +11,9 @@ from mpi.arbol_esencial import (
 )
 
 
-@pytest.mark.parametrize("theta", [0.0, 0.5, 1.0])
-def test_arbol_esencial_reproduce_arbol_global_para_objetivos_locales(theta):
-    todas = generar_particulas(80, semilla=2026)
+@pytest.mark.parametrize("theta", [0.0, 0.5, 1.0, 2.0])
+def test_arbol_esencial_reproduce_recorrido_individual_barnes_hut(theta):
+    todas = generar_particulas(120, semilla=2026)
     objetivos = todas[::3]
     arbol_global = construir_octree(todas)
     esencial = construir_arbol_esencial(objetivos, arbol_global, theta)
@@ -23,17 +23,9 @@ def test_arbol_esencial_reproduce_arbol_global_para_objetivos_locales(theta):
         for p in objetivos
     ])
     np.testing.assert_allclose(resultado, referencia, rtol=1e-12, atol=1e-12)
-    assert len(esencial["masas"]) <= _contar_nodos(arbol_global)
-
-
-def _contar_nodos(raiz):
-    total = 0
-    pendientes = [raiz]
-    while pendientes:
-        nodo = pendientes.pop()
-        total += 1
-        pendientes.extend(h for h in nodo.hijos if h is not None)
-    return total
+    assert len(esencial["offsets"]) == len(objetivos) + 1
+    assert esencial["offsets"][0] == 0
+    assert esencial["offsets"][-1] == len(esencial["masas"])
 
 
 def test_arbol_esencial_con_particulas_coincidentes_y_theta_cero():
@@ -60,3 +52,11 @@ def test_arbol_esencial_rechaza_objetivos_vacios_y_theta_invalido():
         construir_arbol_esencial([], arbol, 0.5)
     with pytest.raises(ValueError):
         construir_arbol_esencial(particulas, arbol, -0.1)
+
+
+def test_payload_esencial_rechaza_cantidad_de_objetivos_incorrecta():
+    particulas = generar_particulas(8, semilla=12)
+    arbol = construir_octree(particulas)
+    payload = construir_arbol_esencial(particulas[:2], arbol, 0.5)
+    with pytest.raises(ValueError):
+        calcular_aceleraciones_esenciales(particulas[:1], payload, 0.5)
