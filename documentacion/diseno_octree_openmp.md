@@ -80,3 +80,10 @@ Pruebas automatizadas en CI:
 - Validar con herramienta de detección de carreras compatible con GCC/OpenMP.
 - Añadir pruebas de conservación de energía para la ruta C/OpenMP.
 - No extrapolar los tiempos de CI a rendimiento de la máquina objetivo.
+
+
+## 9. Conservación de energía y benchmark exploratorio
+
+Se incorporó `c_openmp/prueba_energia_omp.c`: 64 partículas, 100 pasos, dt=1e-4, theta=0 y cuatro hilos. Calcula energía cinética y potencial con el mismo suavizado epsilon del integrador. En CI el error relativo máximo observado fue 3.890332e-11, menor que el límite de prueba 5e-5.
+
+El benchmark `benchmark_octree_omp.c` también se ejecutó en CI con una repetición para cada tamaño (20k, 50k, 100k y 200k), obteniendo speedups de construcción entre 1.25x y 1.80x según el tamaño y número de hilos. Son datos exploratorios de una máquina virtual compartida, no una campaña estadística ni una predicción del rendimiento en el equipo objetivo. La campaña oficial debe usar al menos tres repeticiones y registrar el hardware.
