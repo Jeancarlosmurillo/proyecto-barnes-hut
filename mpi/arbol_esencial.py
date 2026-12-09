@@ -139,3 +139,82 @@ def _recorrer_nodos(raiz):
         for hijo in nodo.hijos:
             if hijo is not None:
                 pendientes.append(hijo)
+
+
+
+def calcular_aceleraciones_esenciales(objetivos, datos, theta=0.5):
+    """Calcula fuerzas locales recorriendo el árbol esencial compacto."""
+    import math
+    from base.gravedad import G, EPSILON
+
+    if not np.isfinite(theta) or theta < 0.0:
+        raise ValueError("theta debe ser finito y no negativo")
+    cantidad = len(objetivos)
+    aceleraciones = np.zeros((cantidad, 3), dtype=np.float64)
+    epsilon2 = EPSILON ** 2
+
+    for i, objetivo in enumerate(objetivos):
+        px, py, pz = objetivo.posicion
+        identificador = int(objetivo.identificador)
+        ax = ay = az = 0.0
+        pendientes = [0]
+
+        while pendientes:
+            actual = pendientes.pop()
+            if datos["masas"][actual] <= 0.0:
+                continue
+
+            if datos["es_hoja"][actual]:
+                inicio = int(datos["offsets_hojas"][actual])
+                fin = int(datos["offsets_hojas"][actual + 1])
+                for k in range(inicio, fin):
+                    j = int(datos["indices_hojas"][k])
+                    if int(datos["ids_particulas"][j]) == identificador:
+                        continue
+                    dx = datos["posiciones"][j, 0] - px
+                    dy = datos["posiciones"][j, 1] - py
+                    dz = datos["posiciones"][j, 2] - pz
+                    distancia2 = dx * dx + dy * dy + dz * dz + epsilon2
+                    factor = G * datos["masas_particulas"][j] / (
+                        distancia2 * math.sqrt(distancia2)
+                    )
+                    ax += factor * dx
+                    ay += factor * dy
+                    az += factor * dz
+                continue
+
+            dx = datos["centros_masa"][actual, 0] - px
+            dy = datos["centros_masa"][actual, 1] - py
+            dz = datos["centros_masa"][actual, 2] - pz
+            distancia2 = dx * dx + dy * dy + dz * dz
+            distancia = math.sqrt(distancia2)
+            centro = datos["centros"][actual]
+            mitad = datos["mitades"][actual]
+            contiene = (
+                abs(px - centro[0]) <= mitad
+                and abs(py - centro[1]) <= mitad
+                and abs(pz - centro[2]) <= mitad
+            )
+
+            if (
+                theta > 0.0
+                and distancia > 0.0
+                and (2.0 * mitad) / distancia < theta
+                and not contiene
+            ):
+                distancia_suavizada2 = distancia2 + epsilon2
+                factor = datos["masas"][actual] / (
+                    distancia_suavizada2 * math.sqrt(distancia_suavizada2)
+                )
+                factor *= G
+                ax += factor * dx
+                ay += factor * dy
+                az += factor * dz
+            else:
+                for hijo in datos["hijos"][actual]:
+                    if hijo >= 0:
+                        pendientes.append(int(hijo))
+
+        aceleraciones[i] = (ax, ay, az)
+
+    return aceleraciones
