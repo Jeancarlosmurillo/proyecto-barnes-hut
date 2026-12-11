@@ -4,6 +4,8 @@ from base.particula import Particula
 
 
 def generar_particulas(cantidad, semilla=42):
+    if isinstance(cantidad, bool) or not isinstance(cantidad, (int, np.integer)):
+        raise ValueError("La cantidad de partículas debe ser un entero positivo.")
     if cantidad <= 0:
         raise ValueError("La cantidad de partículas debe ser positiva.")
 

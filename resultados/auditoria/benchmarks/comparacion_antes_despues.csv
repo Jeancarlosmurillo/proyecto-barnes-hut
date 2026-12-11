@@ -1,0 +1,8 @@
+comparison,source,particles,steps,theta,block_size,repetitions,total_median_ms,total_mean_ms,hardware,comparable,notes
+historical_cpu_vs_new_cpu,historical,1000,unknown,0.5,NA,1,5146.4604,,unknown,NO,"Historical resultados/rendimiento_secuencial.csv; tree 59.8422 ms, force 5086.6182 ms; environment/commit/repetition details missing"
+historical_cpu_vs_new_cpu,new_cpu,1000,0,0.5,NA,3,1548.0394,,"Windows 11; Python 3.13.13; NumPy 2.4.6",NO,"Force-evaluation benchmark, one warmup; conditions differ/unknown; do not interpret as controlled speedup"
+historical_gpu_vs_new_cpu,historical_gpu,20000,10,0.5,128,15,489.266,489.937,"Tesla T4 (reported historical)",NO,"Historical GPU integrator campaign; not comparable with CPU single force evaluation"
+historical_gpu_vs_new_cpu,new_cpu,20000,0,0.5,NA,1,80905.8460,80905.8460,"Windows 11; Python 3.13.13; NumPy 2.4.6",NO,"One CPU force evaluation, no GPU; not the 10-step campaign"
+historical_gpu_vs_new_cuda,new_cuda_colab,20000,10,0.5,64,15,473.412,477.103,"Tesla T4; CUDA 13.0; nvcc 13.0.88",NO,"New Colab campaign; protocol/runtime differs from historical line"
+historical_gpu_vs_new_cuda,new_cuda_colab,20000,10,0.5,128,15,486.020,489.289,"Tesla T4; CUDA 13.0; nvcc 13.0.88",NO,"New Colab campaign; protocol/runtime differs from historical line"
+historical_gpu_vs_new_cuda,new_cuda_colab,20000,10,0.5,256,15,479.629,484.358,"Tesla T4; CUDA 13.0; nvcc 13.0.88",NO,"New Colab campaign; protocol/runtime differs from historical line"

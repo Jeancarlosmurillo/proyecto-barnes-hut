@@ -1,0 +1,3 @@
+particulas,theta,repeticiones,warmups,python,numpy,plataforma,arbol_media_s,arbol_mediana_s,arbol_desviacion_s,barnes_hut_media_s,barnes_hut_mediana_s,barnes_hut_desviacion_s,total_barnes_hut_media_s,total_barnes_hut_mediana_s,total_barnes_hut_desviacion_s,directa_s,speedup_directa_vs_bh,error_max_abs,error_rel_l2
+10000,0.5,1,0,3.13.13,2.4.6,Windows-11-10.0.26300-SP0,0.23916000011377037,0.23916000011377037,0.0,31.949422599980608,31.949422599980608,0.0,32.18858260009438,32.18858260009438,0.0,,,,
+20000,0.5,1,0,3.13.13,2.4.6,Windows-11-10.0.26300-SP0,0.5979835998732597,0.5979835998732597,0.0,80.30786240007728,80.30786240007728,0.0,80.90584599995054,80.90584599995054,0.0,,,,

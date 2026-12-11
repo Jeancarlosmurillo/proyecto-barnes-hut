@@ -1,3 +1,2 @@
-numpy
-matplotlib
-pytest
+numpy==2.4.6
+pytest==9.1.0

@@ -3,3 +3,10 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .ipynb_checkpoints/
+
+# CUDA build outputs (keep CSVs, reports, logs and source artifacts tracked).
+/validar_cuda
+/octree_cuda
+/barnes_hut_cuda
+/integrador_cuda
+/benchmark_cuda

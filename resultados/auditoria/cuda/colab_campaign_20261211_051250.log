@@ -1,0 +1,1363 @@
+campaign_start=2026-12-11T05:12:50+00:00
+host=2d37850cdbfd
+nvcc_path=/usr/local/cuda/bin/nvcc
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+Fri Dec 11 05:12:50 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   40C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+========== CUDA BLOCK_SIZE=64 ==========
+rm -f validar_cuda octree_cuda barnes_hut_cuda integrador_cuda benchmark_cuda
+nvcc -O2 -std=c++17 -lineinfo --fmad=false -Xptxas=-v -DTAM_BLOQUE=64 cuda/validar_cuda.cu -o validar_cuda
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z19kernel_segundo_kickP19ParticulaSimulacionPK11Aceleracionid' for 'sm_75'
+ptxas info    : Function properties for _Z19kernel_segundo_kickP19ParticulaSimulacionPK11Aceleracionid
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 56.298 ms
+ptxas info    : Compiling entry function '_Z17kernel_kick_driftP19ParticulaSimulacionPK11Aceleracionid' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_kick_driftP19ParticulaSimulacionPK11Aceleracionid
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 2.146 ms
+ptxas info    : Compiling entry function '_Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion
+    904 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 54 registers, used 0 barriers, 904 bytes cumulative stack size, 408 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 80.043 ms
+nvcc -O2 -std=c++17 -lineinfo --fmad=false -Xptxas=-v -DTAM_BLOQUE=64 cuda/octree_cuda.cu -o octree_cuda
+ptxas info    : 0 bytes gmem
+nvcc -O2 -std=c++17 -lineinfo --fmad=false -Xptxas=-v -DTAM_BLOQUE=64 cuda/barnes_hut_cuda.cu -o barnes_hut_cuda
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion
+    904 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 54 registers, used 0 barriers, 904 bytes cumulative stack size, 408 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 79.208 ms
+nvcc -O2 -std=c++17 -lineinfo --fmad=false -Xptxas=-v -DTAM_BLOQUE=64 cuda/integrador_cuda.cu -o integrador_cuda
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z19kernel_segundo_kickP19ParticulaSimulacionPK11Aceleracionid' for 'sm_75'
+ptxas info    : Function properties for _Z19kernel_segundo_kickP19ParticulaSimulacionPK11Aceleracionid
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 2.465 ms
+ptxas info    : Compiling entry function '_Z17kernel_kick_driftP19ParticulaSimulacionPK11Aceleracionid' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_kick_driftP19ParticulaSimulacionPK11Aceleracionid
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 2.115 ms
+ptxas info    : Compiling entry function '_Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion
+    904 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 54 registers, used 0 barriers, 904 bytes cumulative stack size, 408 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 83.543 ms
+nvcc -O2 -std=c++17 -lineinfo --fmad=false -Xptxas=-v -DTAM_BLOQUE=64 cuda/benchmark_cuda.cu -o benchmark_cuda
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z19kernel_segundo_kickP19ParticulaSimulacionPK11Aceleracionid' for 'sm_75'
+ptxas info    : Function properties for _Z19kernel_segundo_kickP19ParticulaSimulacionPK11Aceleracionid
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 2.473 ms
+ptxas info    : Compiling entry function '_Z17kernel_kick_driftP19ParticulaSimulacionPK11Aceleracionid' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_kick_driftP19ParticulaSimulacionPK11Aceleracionid
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 2.197 ms
+ptxas info    : Compiling entry function '_Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion
+    904 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 54 registers, used 0 barriers, 904 bytes cumulative stack size, 408 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 80.872 ms
+./validar_cuda 2000 10 0.5
+=== VALIDACION CPU VS CUDA ===
+Particulas: 2000
+Pasos: 10
+Theta: 0.50
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.643987592872e+03 | CUDA: 1.643987592872e+03 | Error: 0.000000000000e+00
+Error maximo aceleracion inicial: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.643987592872e+03 | CUDA: 1.643987592872e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.643987592872e+03 | CUDA: 1.643987592872e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.643987592872e+03 | CUDA: 1.643987592872e+03 | Error: 0.000000000000e+00
+Paso 1 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 1 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.648133252134e+03 | CUDA: 1.648133252134e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.648133252134e+03 | CUDA: 1.648133252134e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.648133252134e+03 | CUDA: 1.648133252134e+03 | Error: 0.000000000000e+00
+Paso 2 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 2 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.660172920811e+03 | CUDA: 1.660172920811e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.660172920811e+03 | CUDA: 1.660172920811e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.660172920811e+03 | CUDA: 1.660172920811e+03 | Error: 0.000000000000e+00
+Paso 3 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 3 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.679473103130e+03 | CUDA: 1.679473103130e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.679473103130e+03 | CUDA: 1.679473103130e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.679473103130e+03 | CUDA: 1.679473103130e+03 | Error: 0.000000000000e+00
+Paso 4 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 4 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.708747350142e+03 | CUDA: 1.708747350142e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.708747350142e+03 | CUDA: 1.708747350142e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.708747350142e+03 | CUDA: 1.708747350142e+03 | Error: 0.000000000000e+00
+Paso 5 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 5 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.748403788916e+03 | CUDA: 1.748403788916e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.748403788916e+03 | CUDA: 1.748403788916e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.748403788916e+03 | CUDA: 1.748403788916e+03 | Error: 0.000000000000e+00
+Paso 6 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 6 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.787321961932e+03 | CUDA: 1.787321961932e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.787321961932e+03 | CUDA: 1.787321961932e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.787321961932e+03 | CUDA: 1.787321961932e+03 | Error: 0.000000000000e+00
+Paso 7 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 7 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.836501725743e+03 | CUDA: 1.836501725743e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.836501725743e+03 | CUDA: 1.836501725743e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.836501725743e+03 | CUDA: 1.836501725743e+03 | Error: 0.000000000000e+00
+Paso 8 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 8 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.895522964431e+03 | CUDA: 1.895522964431e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.895522964431e+03 | CUDA: 1.895522964431e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.895522964431e+03 | CUDA: 1.895522964431e+03 | Error: 0.000000000000e+00
+Paso 9 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 9 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.964679911781e+03 | CUDA: 1.964679911781e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.964679911781e+03 | CUDA: 1.964679911781e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.964679911781e+03 | CUDA: 1.964679911781e+03 | Error: 0.000000000000e+00
+Paso 10 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 10 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.063446385635e+03 | CUDA: 2.063446385635e+03 | Error: 0.000000000000e+00
+Error maximo aceleracion final (mismo estado): 0.000000000000e+00
+Error maximo posicion: 0.000000000000e+00
+Error maximo velocidad: 0.000000000000e+00
+VALIDACION CPU VS CUDA SUPERADA
+./octree_cuda
+=== VALIDACION OCTREE CUDA ===
+Particulas: 6 | Nodos: 34 | Indices: 6
+Masa total: 6.000000000000 | CM: (0.166666666667, 0.000000000000, 0.000000000000)
+Caso 4096 particulas: OK | Caso coincidente: OK
+VALIDACION OCTREE SUPERADA
+./barnes_hut_cuda
+=== VALIDACION BARNES-HUT CUDA ===
+
+Caso: Distribucion normal
+Particulas: 10
+Nodos: 13
+Theta=0.0 | Error maximo=3.552713678801e-15 | Error relativo=0.00000000%
+Theta=0.5 | Error maximo=3.552713678801e-15 | Error relativo=0.00000000%
+Theta=1.0 | Error maximo=2.710896985371e+00 | Error relativo=5.01798752%
+
+Caso: Particulas coincidentes
+Particulas: 6
+Nodos: 34
+Theta=0.0 | Error maximo=0.000000000000e+00 | Error relativo=0.00000000%
+Theta=0.5 | Error maximo=0.000000000000e+00 | Error relativo=0.00000000%
+Theta=1.0 | Error maximo=0.000000000000e+00 | Error relativo=0.00000000%
+
+VALIDACION BARNES-HUT CUDA SUPERADA
+./integrador_cuda
+=== VALIDACION LEAPFROG CUDA ===
+Particulas: 2
+Pasos: 100
+Distancia inicial: 2.000000000000
+Distancia final: 1.997499051346
+Momento total X: 0.000000000000e+00
+VALIDACION LEAPFROG CUDA SUPERADA
+=== VALIDACION CPU VS CUDA ===
+Particulas: 20000
+Pasos: 10
+Theta: 0.50
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Error maximo aceleracion inicial: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Paso 1 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 1 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Paso 2 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 2 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Paso 3 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 3 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Paso 4 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 4 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Paso 5 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 5 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Paso 6 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 6 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Paso 7 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 7 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Paso 8 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 8 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Paso 9 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 9 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Paso 10 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 10 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -3.425536702022e+02 | CUDA: -3.425536702022e+02 | Error: 0.000000000000e+00
+Error maximo aceleracion final (mismo estado): 0.000000000000e+00
+Error maximo posicion: 0.000000000000e+00
+Error maximo velocidad: 0.000000000000e+00
+VALIDACION CPU VS CUDA SUPERADA
+=== BENCHMARK BARNES-HUT CPU VS CUDA ===
+Particulas: 2000 | Pasos: 10 | Theta: 0.500 | Repeticiones: 15 | Bloque: 64
+GPU: Tesla T4 | CUDA runtime: 13000 | driver API: 13000 | NVCC: 13.0.88
+Calentamiento CPU y CUDA...
+Repeticion 1: CPU 349.542 ms | CUDA 55.083 ms
+Repeticion 2: CPU 230.993 ms | CUDA 50.342 ms
+Repeticion 3: CPU 241.094 ms | CUDA 50.369 ms
+Repeticion 4: CPU 239.553 ms | CUDA 50.419 ms
+Repeticion 5: CPU 232.734 ms | CUDA 50.502 ms
+Repeticion 6: CPU 232.159 ms | CUDA 78.964 ms
+Repeticion 7: CPU 229.151 ms | CUDA 80.628 ms
+Repeticion 8: CPU 240.201 ms | CUDA 82.806 ms
+Repeticion 9: CPU 236.776 ms | CUDA 83.240 ms
+Repeticion 10: CPU 239.688 ms | CUDA 83.265 ms
+Repeticion 11: CPU 234.961 ms | CUDA 83.714 ms
+Repeticion 12: CPU 229.768 ms | CUDA 83.019 ms
+Repeticion 13: CPU 239.749 ms | CUDA 83.042 ms
+Repeticion 14: CPU 234.850 ms | CUDA 83.334 ms
+Repeticion 15: CPU 233.752 ms | CUDA 83.439 ms
+
+--- RESUMEN ESTADISTICO ---
+CPU  | media: 242.998 ms | mediana: 234.961 ms | desviacion: 29.743 ms
+CUDA | media: 72.144 ms | mediana: 82.806 ms | desviacion: 15.315 ms
+Speedup mediano CPU/CUDA: 2.837x
+
+--- DESGLOSE PROMEDIO CUDA POR REPETICION ---
+Conversion de particulas (CPU): 0.182 ms
+Construccion del octree (CPU): 7.017 ms
+Transferencias H2D: 4.010 ms
+Kernel Barnes-Hut: 59.166 ms
+Kernels Leapfrog: 0.213 ms
+Transferencias D2H: 0.729 ms
+Tiempo total medido dentro del integrador: 72.137 ms
+Nota: los tiempos de etapas son acumulados; el tiempo total incluye trabajo CPU, transferencias y kernels.
+CSV: resultados/auditoria/benchmarks/benchmark_resultados_estadisticos.csv
+=== BENCHMARK BARNES-HUT CPU VS CUDA ===
+Particulas: 5000 | Pasos: 10 | Theta: 0.500 | Repeticiones: 15 | Bloque: 64
+GPU: Tesla T4 | CUDA runtime: 13000 | driver API: 13000 | NVCC: 13.0.88
+Calentamiento CPU y CUDA...
+Repeticion 1: CPU 832.480 ms | CUDA 150.992 ms
+Repeticion 2: CPU 843.222 ms | CUDA 113.318 ms
+Repeticion 3: CPU 821.424 ms | CUDA 114.346 ms
+Repeticion 4: CPU 829.716 ms | CUDA 148.608 ms
+Repeticion 5: CPU 831.996 ms | CUDA 111.130 ms
+Repeticion 6: CPU 1032.609 ms | CUDA 111.995 ms
+Repeticion 7: CPU 1242.341 ms | CUDA 161.098 ms
+Repeticion 8: CPU 1217.123 ms | CUDA 151.111 ms
+Repeticion 9: CPU 858.061 ms | CUDA 151.859 ms
+Repeticion 10: CPU 845.908 ms | CUDA 151.017 ms
+Repeticion 11: CPU 840.712 ms | CUDA 147.439 ms
+Repeticion 12: CPU 841.588 ms | CUDA 137.533 ms
+Repeticion 13: CPU 842.060 ms | CUDA 120.523 ms
+Repeticion 14: CPU 825.241 ms | CUDA 103.727 ms
+Repeticion 15: CPU 826.551 ms | CUDA 105.750 ms
+
+--- RESUMEN ESTADISTICO ---
+CPU  | media: 902.069 ms | mediana: 841.588 ms | desviacion: 142.618 ms
+CUDA | media: 132.030 ms | mediana: 137.533 ms | desviacion: 20.685 ms
+Speedup mediano CPU/CUDA: 6.119x
+
+--- DESGLOSE PROMEDIO CUDA POR REPETICION ---
+Conversion de particulas (CPU): 0.460 ms
+Construccion del octree (CPU): 17.712 ms
+Transferencias H2D: 8.133 ms
+Kernel Barnes-Hut: 103.170 ms
+Kernels Leapfrog: 0.265 ms
+Transferencias D2H: 1.394 ms
+Tiempo total medido dentro del integrador: 132.023 ms
+Nota: los tiempos de etapas son acumulados; el tiempo total incluye trabajo CPU, transferencias y kernels.
+CSV: resultados/auditoria/benchmarks/benchmark_resultados_estadisticos.csv
+=== BENCHMARK BARNES-HUT CPU VS CUDA ===
+Particulas: 10000 | Pasos: 10 | Theta: 0.500 | Repeticiones: 15 | Bloque: 64
+GPU: Tesla T4 | CUDA runtime: 13000 | driver API: 13000 | NVCC: 13.0.88
+Calentamiento CPU y CUDA...
+Repeticion 1: CPU 2254.201 ms | CUDA 287.644 ms
+Repeticion 2: CPU 3270.192 ms | CUDA 304.514 ms
+Repeticion 3: CPU 2222.425 ms | CUDA 261.899 ms
+Repeticion 4: CPU 2196.932 ms | CUDA 299.214 ms
+Repeticion 5: CPU 2245.632 ms | CUDA 262.954 ms
+Repeticion 6: CPU 2317.552 ms | CUDA 282.090 ms
+Repeticion 7: CPU 3106.457 ms | CUDA 277.973 ms
+Repeticion 8: CPU 2246.054 ms | CUDA 303.109 ms
+Repeticion 9: CPU 2242.409 ms | CUDA 264.770 ms
+Repeticion 10: CPU 2279.498 ms | CUDA 279.133 ms
+Repeticion 11: CPU 2573.934 ms | CUDA 279.882 ms
+Repeticion 12: CPU 2909.905 ms | CUDA 265.835 ms
+Repeticion 13: CPU 2222.837 ms | CUDA 287.691 ms
+Repeticion 14: CPU 2223.902 ms | CUDA 271.949 ms
+Repeticion 15: CPU 2212.511 ms | CUDA 273.535 ms
+
+--- RESUMEN ESTADISTICO ---
+CPU  | media: 2434.963 ms | mediana: 2246.054 ms | desviacion: 359.910 ms
+CUDA | media: 280.146 ms | mediana: 279.133 ms | desviacion: 14.112 ms
+Speedup mediano CPU/CUDA: 8.047x
+
+--- DESGLOSE PROMEDIO CUDA POR REPETICION ---
+Conversion de particulas (CPU): 1.024 ms
+Construccion del octree (CPU): 32.550 ms
+Transferencias H2D: 13.013 ms
+Kernel Barnes-Hut: 229.752 ms
+Kernels Leapfrog: 0.353 ms
+Transferencias D2H: 2.467 ms
+Tiempo total medido dentro del integrador: 280.139 ms
+Nota: los tiempos de etapas son acumulados; el tiempo total incluye trabajo CPU, transferencias y kernels.
+CSV: resultados/auditoria/benchmarks/benchmark_resultados_estadisticos.csv
+=== BENCHMARK BARNES-HUT CPU VS CUDA ===
+Particulas: 20000 | Pasos: 10 | Theta: 0.500 | Repeticiones: 15 | Bloque: 64
+GPU: Tesla T4 | CUDA runtime: 13000 | driver API: 13000 | NVCC: 13.0.88
+Calentamiento CPU y CUDA...
+Repeticion 1: CPU 6639.665 ms | CUDA 499.930 ms
+Repeticion 2: CPU 5551.664 ms | CUDA 479.995 ms
+Repeticion 3: CPU 6659.372 ms | CUDA 480.809 ms
+Repeticion 4: CPU 5650.859 ms | CUDA 463.860 ms
+Repeticion 5: CPU 6601.125 ms | CUDA 473.412 ms
+Repeticion 6: CPU 5515.086 ms | CUDA 467.462 ms
+Repeticion 7: CPU 6646.873 ms | CUDA 509.793 ms
+Repeticion 8: CPU 5594.668 ms | CUDA 464.225 ms
+Repeticion 9: CPU 6601.536 ms | CUDA 472.322 ms
+Repeticion 10: CPU 5577.685 ms | CUDA 476.313 ms
+Repeticion 11: CPU 6651.736 ms | CUDA 465.176 ms
+Repeticion 12: CPU 5538.220 ms | CUDA 470.859 ms
+Repeticion 13: CPU 6722.334 ms | CUDA 485.621 ms
+Repeticion 14: CPU 5580.523 ms | CUDA 468.045 ms
+Repeticion 15: CPU 6628.659 ms | CUDA 478.728 ms
+
+--- RESUMEN ESTADISTICO ---
+CPU  | media: 6144.000 ms | mediana: 6601.125 ms | desviacion: 554.602 ms
+CUDA | media: 477.103 ms | mediana: 473.412 ms | desviacion: 13.152 ms
+Speedup mediano CPU/CUDA: 13.944x
+
+--- DESGLOSE PROMEDIO CUDA POR REPETICION ---
+Conversion de particulas (CPU): 2.383 ms
+Construccion del octree (CPU): 58.969 ms
+Transferencias H2D: 22.546 ms
+Kernel Barnes-Hut: 387.413 ms
+Kernels Leapfrog: 0.467 ms
+Transferencias D2H: 4.374 ms
+Tiempo total medido dentro del integrador: 477.097 ms
+Nota: los tiempos de etapas son acumulados; el tiempo total incluye trabajo CPU, transferencias y kernels.
+CSV: resultados/auditoria/benchmarks/benchmark_resultados_estadisticos.csv
+
+========== CUDA BLOCK_SIZE=128 ==========
+rm -f validar_cuda octree_cuda barnes_hut_cuda integrador_cuda benchmark_cuda
+nvcc -O2 -std=c++17 -lineinfo --fmad=false -Xptxas=-v -DTAM_BLOQUE=128 cuda/validar_cuda.cu -o validar_cuda
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z19kernel_segundo_kickP19ParticulaSimulacionPK11Aceleracionid' for 'sm_75'
+ptxas info    : Function properties for _Z19kernel_segundo_kickP19ParticulaSimulacionPK11Aceleracionid
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 2.368 ms
+ptxas info    : Compiling entry function '_Z17kernel_kick_driftP19ParticulaSimulacionPK11Aceleracionid' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_kick_driftP19ParticulaSimulacionPK11Aceleracionid
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 2.083 ms
+ptxas info    : Compiling entry function '_Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion
+    904 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 54 registers, used 0 barriers, 904 bytes cumulative stack size, 408 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 79.221 ms
+nvcc -O2 -std=c++17 -lineinfo --fmad=false -Xptxas=-v -DTAM_BLOQUE=128 cuda/octree_cuda.cu -o octree_cuda
+ptxas info    : 0 bytes gmem
+nvcc -O2 -std=c++17 -lineinfo --fmad=false -Xptxas=-v -DTAM_BLOQUE=128 cuda/barnes_hut_cuda.cu -o barnes_hut_cuda
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion
+    904 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 54 registers, used 0 barriers, 904 bytes cumulative stack size, 408 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 89.505 ms
+nvcc -O2 -std=c++17 -lineinfo --fmad=false -Xptxas=-v -DTAM_BLOQUE=128 cuda/integrador_cuda.cu -o integrador_cuda
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z19kernel_segundo_kickP19ParticulaSimulacionPK11Aceleracionid' for 'sm_75'
+ptxas info    : Function properties for _Z19kernel_segundo_kickP19ParticulaSimulacionPK11Aceleracionid
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 3.185 ms
+ptxas info    : Compiling entry function '_Z17kernel_kick_driftP19ParticulaSimulacionPK11Aceleracionid' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_kick_driftP19ParticulaSimulacionPK11Aceleracionid
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 3.025 ms
+ptxas info    : Compiling entry function '_Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion
+    904 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 54 registers, used 0 barriers, 904 bytes cumulative stack size, 408 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 136.130 ms
+nvcc -O2 -std=c++17 -lineinfo --fmad=false -Xptxas=-v -DTAM_BLOQUE=128 cuda/benchmark_cuda.cu -o benchmark_cuda
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z19kernel_segundo_kickP19ParticulaSimulacionPK11Aceleracionid' for 'sm_75'
+ptxas info    : Function properties for _Z19kernel_segundo_kickP19ParticulaSimulacionPK11Aceleracionid
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 2.521 ms
+ptxas info    : Compiling entry function '_Z17kernel_kick_driftP19ParticulaSimulacionPK11Aceleracionid' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_kick_driftP19ParticulaSimulacionPK11Aceleracionid
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 2.260 ms
+ptxas info    : Compiling entry function '_Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion
+    904 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 54 registers, used 0 barriers, 904 bytes cumulative stack size, 408 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 79.819 ms
+./validar_cuda 2000 10 0.5
+=== VALIDACION CPU VS CUDA ===
+Particulas: 2000
+Pasos: 10
+Theta: 0.50
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.643987592872e+03 | CUDA: 1.643987592872e+03 | Error: 0.000000000000e+00
+Error maximo aceleracion inicial: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.643987592872e+03 | CUDA: 1.643987592872e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.643987592872e+03 | CUDA: 1.643987592872e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.643987592872e+03 | CUDA: 1.643987592872e+03 | Error: 0.000000000000e+00
+Paso 1 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 1 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.648133252134e+03 | CUDA: 1.648133252134e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.648133252134e+03 | CUDA: 1.648133252134e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.648133252134e+03 | CUDA: 1.648133252134e+03 | Error: 0.000000000000e+00
+Paso 2 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 2 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.660172920811e+03 | CUDA: 1.660172920811e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.660172920811e+03 | CUDA: 1.660172920811e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.660172920811e+03 | CUDA: 1.660172920811e+03 | Error: 0.000000000000e+00
+Paso 3 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 3 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.679473103130e+03 | CUDA: 1.679473103130e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.679473103130e+03 | CUDA: 1.679473103130e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.679473103130e+03 | CUDA: 1.679473103130e+03 | Error: 0.000000000000e+00
+Paso 4 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 4 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.708747350142e+03 | CUDA: 1.708747350142e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.708747350142e+03 | CUDA: 1.708747350142e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.708747350142e+03 | CUDA: 1.708747350142e+03 | Error: 0.000000000000e+00
+Paso 5 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 5 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.748403788916e+03 | CUDA: 1.748403788916e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.748403788916e+03 | CUDA: 1.748403788916e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.748403788916e+03 | CUDA: 1.748403788916e+03 | Error: 0.000000000000e+00
+Paso 6 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 6 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.787321961932e+03 | CUDA: 1.787321961932e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.787321961932e+03 | CUDA: 1.787321961932e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.787321961932e+03 | CUDA: 1.787321961932e+03 | Error: 0.000000000000e+00
+Paso 7 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 7 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.836501725743e+03 | CUDA: 1.836501725743e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.836501725743e+03 | CUDA: 1.836501725743e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.836501725743e+03 | CUDA: 1.836501725743e+03 | Error: 0.000000000000e+00
+Paso 8 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 8 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.895522964431e+03 | CUDA: 1.895522964431e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.895522964431e+03 | CUDA: 1.895522964431e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.895522964431e+03 | CUDA: 1.895522964431e+03 | Error: 0.000000000000e+00
+Paso 9 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 9 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.964679911781e+03 | CUDA: 1.964679911781e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.964679911781e+03 | CUDA: 1.964679911781e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.964679911781e+03 | CUDA: 1.964679911781e+03 | Error: 0.000000000000e+00
+Paso 10 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 10 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.063446385635e+03 | CUDA: 2.063446385635e+03 | Error: 0.000000000000e+00
+Error maximo aceleracion final (mismo estado): 0.000000000000e+00
+Error maximo posicion: 0.000000000000e+00
+Error maximo velocidad: 0.000000000000e+00
+VALIDACION CPU VS CUDA SUPERADA
+./octree_cuda
+=== VALIDACION OCTREE CUDA ===
+Particulas: 6 | Nodos: 34 | Indices: 6
+Masa total: 6.000000000000 | CM: (0.166666666667, 0.000000000000, 0.000000000000)
+Caso 4096 particulas: OK | Caso coincidente: OK
+VALIDACION OCTREE SUPERADA
+./barnes_hut_cuda
+=== VALIDACION BARNES-HUT CUDA ===
+
+Caso: Distribucion normal
+Particulas: 10
+Nodos: 13
+Theta=0.0 | Error maximo=3.552713678801e-15 | Error relativo=0.00000000%
+Theta=0.5 | Error maximo=3.552713678801e-15 | Error relativo=0.00000000%
+Theta=1.0 | Error maximo=2.710896985371e+00 | Error relativo=5.01798752%
+
+Caso: Particulas coincidentes
+Particulas: 6
+Nodos: 34
+Theta=0.0 | Error maximo=0.000000000000e+00 | Error relativo=0.00000000%
+Theta=0.5 | Error maximo=0.000000000000e+00 | Error relativo=0.00000000%
+Theta=1.0 | Error maximo=0.000000000000e+00 | Error relativo=0.00000000%
+
+VALIDACION BARNES-HUT CUDA SUPERADA
+./integrador_cuda
+=== VALIDACION LEAPFROG CUDA ===
+Particulas: 2
+Pasos: 100
+Distancia inicial: 2.000000000000
+Distancia final: 1.997499051346
+Momento total X: 0.000000000000e+00
+VALIDACION LEAPFROG CUDA SUPERADA
+=== VALIDACION CPU VS CUDA ===
+Particulas: 20000
+Pasos: 10
+Theta: 0.50
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Error maximo aceleracion inicial: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Paso 1 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 1 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Paso 2 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 2 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Paso 3 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 3 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Paso 4 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 4 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Paso 5 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 5 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Paso 6 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 6 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Paso 7 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 7 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Paso 8 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 8 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Paso 9 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 9 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Paso 10 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 10 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -3.425536702022e+02 | CUDA: -3.425536702022e+02 | Error: 0.000000000000e+00
+Error maximo aceleracion final (mismo estado): 0.000000000000e+00
+Error maximo posicion: 0.000000000000e+00
+Error maximo velocidad: 0.000000000000e+00
+VALIDACION CPU VS CUDA SUPERADA
+=== BENCHMARK BARNES-HUT CPU VS CUDA ===
+Particulas: 2000 | Pasos: 10 | Theta: 0.500 | Repeticiones: 15 | Bloque: 128
+GPU: Tesla T4 | CUDA runtime: 13000 | driver API: 13000 | NVCC: 13.0.88
+Calentamiento CPU y CUDA...
+Repeticion 1: CPU 236.029 ms | CUDA 67.410 ms
+Repeticion 2: CPU 245.226 ms | CUDA 66.954 ms
+Repeticion 3: CPU 229.325 ms | CUDA 66.498 ms
+Repeticion 4: CPU 233.821 ms | CUDA 66.307 ms
+Repeticion 5: CPU 244.378 ms | CUDA 66.169 ms
+Repeticion 6: CPU 226.388 ms | CUDA 87.332 ms
+Repeticion 7: CPU 240.211 ms | CUDA 90.822 ms
+Repeticion 8: CPU 244.205 ms | CUDA 94.770 ms
+Repeticion 9: CPU 225.342 ms | CUDA 89.216 ms
+Repeticion 10: CPU 226.773 ms | CUDA 89.012 ms
+Repeticion 11: CPU 291.967 ms | CUDA 101.959 ms
+Repeticion 12: CPU 339.598 ms | CUDA 94.216 ms
+Repeticion 13: CPU 340.267 ms | CUDA 101.599 ms
+Repeticion 14: CPU 356.735 ms | CUDA 103.492 ms
+Repeticion 15: CPU 349.232 ms | CUDA 95.328 ms
+
+--- RESUMEN ESTADISTICO ---
+CPU  | media: 268.633 ms | mediana: 244.205 ms | desviacion: 51.229 ms
+CUDA | media: 85.406 ms | mediana: 89.216 ms | desviacion: 14.502 ms
+Speedup mediano CPU/CUDA: 2.737x
+
+--- DESGLOSE PROMEDIO CUDA POR REPETICION ---
+Conversion de particulas (CPU): 0.193 ms
+Construccion del octree (CPU): 7.983 ms
+Transferencias H2D: 4.164 ms
+Kernel Barnes-Hut: 70.889 ms
+Kernels Leapfrog: 0.245 ms
+Transferencias D2H: 0.746 ms
+Tiempo total medido dentro del integrador: 85.398 ms
+Nota: los tiempos de etapas son acumulados; el tiempo total incluye trabajo CPU, transferencias y kernels.
+CSV: resultados/auditoria/benchmarks/benchmark_resultados_estadisticos.csv
+=== BENCHMARK BARNES-HUT CPU VS CUDA ===
+Particulas: 5000 | Pasos: 10 | Theta: 0.500 | Repeticiones: 15 | Bloque: 128
+GPU: Tesla T4 | CUDA runtime: 13000 | driver API: 13000 | NVCC: 13.0.88
+Calentamiento CPU y CUDA...
+Repeticion 1: CPU 1013.000 ms | CUDA 92.964 ms
+Repeticion 2: CPU 826.286 ms | CUDA 129.899 ms
+Repeticion 3: CPU 806.505 ms | CUDA 108.397 ms
+Repeticion 4: CPU 834.970 ms | CUDA 105.744 ms
+Repeticion 5: CPU 838.943 ms | CUDA 101.619 ms
+Repeticion 6: CPU 845.851 ms | CUDA 128.149 ms
+Repeticion 7: CPU 846.621 ms | CUDA 150.933 ms
+Repeticion 8: CPU 845.887 ms | CUDA 152.507 ms
+Repeticion 9: CPU 854.776 ms | CUDA 151.531 ms
+Repeticion 10: CPU 829.144 ms | CUDA 150.515 ms
+Repeticion 11: CPU 930.492 ms | CUDA 161.778 ms
+Repeticion 12: CPU 1241.108 ms | CUDA 118.624 ms
+Repeticion 13: CPU 1235.737 ms | CUDA 162.614 ms
+Repeticion 14: CPU 883.681 ms | CUDA 145.265 ms
+Repeticion 15: CPU 825.788 ms | CUDA 116.416 ms
+
+--- RESUMEN ESTADISTICO ---
+CPU  | media: 910.586 ms | mediana: 845.887 ms | desviacion: 142.622 ms
+CUDA | media: 131.797 ms | mediana: 129.899 ms | desviacion: 23.356 ms
+Speedup mediano CPU/CUDA: 6.512x
+
+--- DESGLOSE PROMEDIO CUDA POR REPETICION ---
+Conversion de particulas (CPU): 0.464 ms
+Construccion del octree (CPU): 17.971 ms
+Transferencias H2D: 8.232 ms
+Kernel Barnes-Hut: 102.485 ms
+Kernels Leapfrog: 0.270 ms
+Transferencias D2H: 1.410 ms
+Tiempo total medido dentro del integrador: 131.790 ms
+Nota: los tiempos de etapas son acumulados; el tiempo total incluye trabajo CPU, transferencias y kernels.
+CSV: resultados/auditoria/benchmarks/benchmark_resultados_estadisticos.csv
+=== BENCHMARK BARNES-HUT CPU VS CUDA ===
+Particulas: 10000 | Pasos: 10 | Theta: 0.500 | Repeticiones: 15 | Bloque: 128
+GPU: Tesla T4 | CUDA runtime: 13000 | driver API: 13000 | NVCC: 13.0.88
+Calentamiento CPU y CUDA...
+Repeticion 1: CPU 2214.566 ms | CUDA 265.605 ms
+Repeticion 2: CPU 2217.279 ms | CUDA 308.825 ms
+Repeticion 3: CPU 2203.034 ms | CUDA 264.988 ms
+Repeticion 4: CPU 3351.816 ms | CUDA 274.378 ms
+Repeticion 5: CPU 2243.594 ms | CUDA 298.823 ms
+Repeticion 6: CPU 2236.072 ms | CUDA 273.045 ms
+Repeticion 7: CPU 2245.113 ms | CUDA 311.324 ms
+Repeticion 8: CPU 2237.424 ms | CUDA 327.536 ms
+Repeticion 9: CPU 3220.917 ms | CUDA 265.831 ms
+Repeticion 10: CPU 2234.823 ms | CUDA 295.158 ms
+Repeticion 11: CPU 2230.458 ms | CUDA 272.822 ms
+Repeticion 12: CPU 2312.557 ms | CUDA 262.561 ms
+Repeticion 13: CPU 2476.735 ms | CUDA 295.997 ms
+Repeticion 14: CPU 3022.677 ms | CUDA 284.236 ms
+Repeticion 15: CPU 2261.324 ms | CUDA 263.103 ms
+
+--- RESUMEN ESTADISTICO ---
+CPU  | media: 2447.226 ms | mediana: 2243.594 ms | desviacion: 399.218 ms
+CUDA | media: 284.282 ms | mediana: 274.378 ms | desviacion: 20.718 ms
+Speedup mediano CPU/CUDA: 8.177x
+
+--- DESGLOSE PROMEDIO CUDA POR REPETICION ---
+Conversion de particulas (CPU): 1.042 ms
+Construccion del octree (CPU): 33.309 ms
+Transferencias H2D: 13.230 ms
+Kernel Barnes-Hut: 232.796 ms
+Kernels Leapfrog: 0.363 ms
+Transferencias D2H: 2.552 ms
+Tiempo total medido dentro del integrador: 284.275 ms
+Nota: los tiempos de etapas son acumulados; el tiempo total incluye trabajo CPU, transferencias y kernels.
+CSV: resultados/auditoria/benchmarks/benchmark_resultados_estadisticos.csv
+=== BENCHMARK BARNES-HUT CPU VS CUDA ===
+Particulas: 20000 | Pasos: 10 | Theta: 0.500 | Repeticiones: 15 | Bloque: 128
+GPU: Tesla T4 | CUDA runtime: 13000 | driver API: 13000 | NVCC: 13.0.88
+Calentamiento CPU y CUDA...
+Repeticion 1: CPU 5641.077 ms | CUDA 504.211 ms
+Repeticion 2: CPU 6642.478 ms | CUDA 467.179 ms
+Repeticion 3: CPU 5569.143 ms | CUDA 489.305 ms
+Repeticion 4: CPU 6649.325 ms | CUDA 500.520 ms
+Repeticion 5: CPU 5562.865 ms | CUDA 498.355 ms
+Repeticion 6: CPU 6545.036 ms | CUDA 462.075 ms
+Repeticion 7: CPU 5588.671 ms | CUDA 482.817 ms
+Repeticion 8: CPU 6665.172 ms | CUDA 482.648 ms
+Repeticion 9: CPU 5677.101 ms | CUDA 536.679 ms
+Repeticion 10: CPU 6535.441 ms | CUDA 483.009 ms
+Repeticion 11: CPU 5626.456 ms | CUDA 486.020 ms
+Repeticion 12: CPU 6622.166 ms | CUDA 497.443 ms
+Repeticion 13: CPU 5578.858 ms | CUDA 473.578 ms
+Repeticion 14: CPU 6680.337 ms | CUDA 500.939 ms
+Repeticion 15: CPU 5587.455 ms | CUDA 474.550 ms
+
+--- RESUMEN ESTADISTICO ---
+CPU  | media: 6078.105 ms | mediana: 5677.101 ms | desviacion: 526.793 ms
+CUDA | media: 489.289 ms | mediana: 486.020 ms | desviacion: 18.339 ms
+Speedup mediano CPU/CUDA: 11.681x
+
+--- DESGLOSE PROMEDIO CUDA POR REPETICION ---
+Conversion de particulas (CPU): 2.591 ms
+Construccion del octree (CPU): 69.505 ms
+Transferencias H2D: 23.327 ms
+Kernel Barnes-Hut: 387.412 ms
+Kernels Leapfrog: 0.508 ms
+Transferencias D2H: 4.898 ms
+Tiempo total medido dentro del integrador: 489.280 ms
+Nota: los tiempos de etapas son acumulados; el tiempo total incluye trabajo CPU, transferencias y kernels.
+CSV: resultados/auditoria/benchmarks/benchmark_resultados_estadisticos.csv
+
+========== CUDA BLOCK_SIZE=256 ==========
+rm -f validar_cuda octree_cuda barnes_hut_cuda integrador_cuda benchmark_cuda
+nvcc -O2 -std=c++17 -lineinfo --fmad=false -Xptxas=-v -DTAM_BLOQUE=256 cuda/validar_cuda.cu -o validar_cuda
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z19kernel_segundo_kickP19ParticulaSimulacionPK11Aceleracionid' for 'sm_75'
+ptxas info    : Function properties for _Z19kernel_segundo_kickP19ParticulaSimulacionPK11Aceleracionid
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 3.475 ms
+ptxas info    : Compiling entry function '_Z17kernel_kick_driftP19ParticulaSimulacionPK11Aceleracionid' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_kick_driftP19ParticulaSimulacionPK11Aceleracionid
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 3.139 ms
+ptxas info    : Compiling entry function '_Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion
+    904 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 54 registers, used 0 barriers, 904 bytes cumulative stack size, 408 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 144.585 ms
+nvcc -O2 -std=c++17 -lineinfo --fmad=false -Xptxas=-v -DTAM_BLOQUE=256 cuda/octree_cuda.cu -o octree_cuda
+ptxas info    : 0 bytes gmem
+nvcc -O2 -std=c++17 -lineinfo --fmad=false -Xptxas=-v -DTAM_BLOQUE=256 cuda/barnes_hut_cuda.cu -o barnes_hut_cuda
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion
+    904 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 54 registers, used 0 barriers, 904 bytes cumulative stack size, 408 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 86.693 ms
+nvcc -O2 -std=c++17 -lineinfo --fmad=false -Xptxas=-v -DTAM_BLOQUE=256 cuda/integrador_cuda.cu -o integrador_cuda
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z19kernel_segundo_kickP19ParticulaSimulacionPK11Aceleracionid' for 'sm_75'
+ptxas info    : Function properties for _Z19kernel_segundo_kickP19ParticulaSimulacionPK11Aceleracionid
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 2.401 ms
+ptxas info    : Compiling entry function '_Z17kernel_kick_driftP19ParticulaSimulacionPK11Aceleracionid' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_kick_driftP19ParticulaSimulacionPK11Aceleracionid
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 2.131 ms
+ptxas info    : Compiling entry function '_Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion
+    904 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 54 registers, used 0 barriers, 904 bytes cumulative stack size, 408 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 81.930 ms
+nvcc -O2 -std=c++17 -lineinfo --fmad=false -Xptxas=-v -DTAM_BLOQUE=256 cuda/benchmark_cuda.cu -o benchmark_cuda
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z19kernel_segundo_kickP19ParticulaSimulacionPK11Aceleracionid' for 'sm_75'
+ptxas info    : Function properties for _Z19kernel_segundo_kickP19ParticulaSimulacionPK11Aceleracionid
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 2.391 ms
+ptxas info    : Compiling entry function '_Z17kernel_kick_driftP19ParticulaSimulacionPK11Aceleracionid' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_kick_driftP19ParticulaSimulacionPK11Aceleracionid
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 2.236 ms
+ptxas info    : Compiling entry function '_Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion' for 'sm_75'
+ptxas info    : Function properties for _Z17kernel_barnes_hutPK9ParticulaiPK4NodoPKiidP11Aceleracion
+    904 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 54 registers, used 0 barriers, 904 bytes cumulative stack size, 408 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 79.116 ms
+./validar_cuda 2000 10 0.5
+=== VALIDACION CPU VS CUDA ===
+Particulas: 2000
+Pasos: 10
+Theta: 0.50
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.643987592872e+03 | CUDA: 1.643987592872e+03 | Error: 0.000000000000e+00
+Error maximo aceleracion inicial: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.643987592872e+03 | CUDA: 1.643987592872e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.643987592872e+03 | CUDA: 1.643987592872e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.643987592872e+03 | CUDA: 1.643987592872e+03 | Error: 0.000000000000e+00
+Paso 1 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 1 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.648133252134e+03 | CUDA: 1.648133252134e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.648133252134e+03 | CUDA: 1.648133252134e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.648133252134e+03 | CUDA: 1.648133252134e+03 | Error: 0.000000000000e+00
+Paso 2 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 2 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.660172920811e+03 | CUDA: 1.660172920811e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.660172920811e+03 | CUDA: 1.660172920811e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.660172920811e+03 | CUDA: 1.660172920811e+03 | Error: 0.000000000000e+00
+Paso 3 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 3 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.679473103130e+03 | CUDA: 1.679473103130e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.679473103130e+03 | CUDA: 1.679473103130e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.679473103130e+03 | CUDA: 1.679473103130e+03 | Error: 0.000000000000e+00
+Paso 4 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 4 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.708747350142e+03 | CUDA: 1.708747350142e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.708747350142e+03 | CUDA: 1.708747350142e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.708747350142e+03 | CUDA: 1.708747350142e+03 | Error: 0.000000000000e+00
+Paso 5 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 5 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.748403788916e+03 | CUDA: 1.748403788916e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.748403788916e+03 | CUDA: 1.748403788916e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.748403788916e+03 | CUDA: 1.748403788916e+03 | Error: 0.000000000000e+00
+Paso 6 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 6 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.787321961932e+03 | CUDA: 1.787321961932e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.787321961932e+03 | CUDA: 1.787321961932e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.787321961932e+03 | CUDA: 1.787321961932e+03 | Error: 0.000000000000e+00
+Paso 7 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 7 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.836501725743e+03 | CUDA: 1.836501725743e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.836501725743e+03 | CUDA: 1.836501725743e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.836501725743e+03 | CUDA: 1.836501725743e+03 | Error: 0.000000000000e+00
+Paso 8 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 8 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.895522964431e+03 | CUDA: 1.895522964431e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.895522964431e+03 | CUDA: 1.895522964431e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.895522964431e+03 | CUDA: 1.895522964431e+03 | Error: 0.000000000000e+00
+Paso 9 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 9 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.964679911781e+03 | CUDA: 1.964679911781e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.964679911781e+03 | CUDA: 1.964679911781e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.964679911781e+03 | CUDA: 1.964679911781e+03 | Error: 0.000000000000e+00
+Paso 10 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 10 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.063446385635e+03 | CUDA: 2.063446385635e+03 | Error: 0.000000000000e+00
+Error maximo aceleracion final (mismo estado): 0.000000000000e+00
+Error maximo posicion: 0.000000000000e+00
+Error maximo velocidad: 0.000000000000e+00
+VALIDACION CPU VS CUDA SUPERADA
+./octree_cuda
+=== VALIDACION OCTREE CUDA ===
+Particulas: 6 | Nodos: 34 | Indices: 6
+Masa total: 6.000000000000 | CM: (0.166666666667, 0.000000000000, 0.000000000000)
+Caso 4096 particulas: OK | Caso coincidente: OK
+VALIDACION OCTREE SUPERADA
+./barnes_hut_cuda
+=== VALIDACION BARNES-HUT CUDA ===
+
+Caso: Distribucion normal
+Particulas: 10
+Nodos: 13
+Theta=0.0 | Error maximo=3.552713678801e-15 | Error relativo=0.00000000%
+Theta=0.5 | Error maximo=3.552713678801e-15 | Error relativo=0.00000000%
+Theta=1.0 | Error maximo=2.710896985371e+00 | Error relativo=5.01798752%
+
+Caso: Particulas coincidentes
+Particulas: 6
+Nodos: 34
+Theta=0.0 | Error maximo=0.000000000000e+00 | Error relativo=0.00000000%
+Theta=0.5 | Error maximo=0.000000000000e+00 | Error relativo=0.00000000%
+Theta=1.0 | Error maximo=0.000000000000e+00 | Error relativo=0.00000000%
+
+VALIDACION BARNES-HUT CUDA SUPERADA
+./integrador_cuda
+=== VALIDACION LEAPFROG CUDA ===
+Particulas: 2
+Pasos: 100
+Distancia inicial: 2.000000000000
+Distancia final: 1.997499051346
+Momento total X: 0.000000000000e+00
+VALIDACION LEAPFROG CUDA SUPERADA
+=== VALIDACION CPU VS CUDA ===
+Particulas: 20000
+Pasos: 10
+Theta: 0.50
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Error maximo aceleracion inicial: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Paso 1 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 1 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Paso 2 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 2 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Paso 3 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 3 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Paso 4 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 4 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Paso 5 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 5 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Paso 6 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 6 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Paso 7 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 7 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Paso 8 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 8 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Paso 9 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 9 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Paso 10 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 10 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -3.425536702022e+02 | CUDA: -3.425536702022e+02 | Error: 0.000000000000e+00
+Error maximo aceleracion final (mismo estado): 0.000000000000e+00
+Error maximo posicion: 0.000000000000e+00
+Error maximo velocidad: 0.000000000000e+00
+VALIDACION CPU VS CUDA SUPERADA
+=== BENCHMARK BARNES-HUT CPU VS CUDA ===
+Particulas: 2000 | Pasos: 10 | Theta: 0.500 | Repeticiones: 15 | Bloque: 256
+GPU: Tesla T4 | CUDA runtime: 13000 | driver API: 13000 | NVCC: 13.0.88
+Calentamiento CPU y CUDA...
+Repeticion 1: CPU 254.931 ms | CUDA 90.085 ms
+Repeticion 2: CPU 240.988 ms | CUDA 89.971 ms
+Repeticion 3: CPU 244.736 ms | CUDA 90.174 ms
+Repeticion 4: CPU 229.618 ms | CUDA 90.380 ms
+Repeticion 5: CPU 234.690 ms | CUDA 90.982 ms
+Repeticion 6: CPU 248.169 ms | CUDA 98.415 ms
+Repeticion 7: CPU 232.519 ms | CUDA 90.948 ms
+Repeticion 8: CPU 233.221 ms | CUDA 90.209 ms
+Repeticion 9: CPU 242.582 ms | CUDA 91.559 ms
+Repeticion 10: CPU 238.650 ms | CUDA 90.979 ms
+Repeticion 11: CPU 240.703 ms | CUDA 89.932 ms
+Repeticion 12: CPU 248.401 ms | CUDA 101.640 ms
+Repeticion 13: CPU 231.073 ms | CUDA 91.068 ms
+Repeticion 14: CPU 230.319 ms | CUDA 89.980 ms
+Repeticion 15: CPU 235.024 ms | CUDA 92.194 ms
+
+--- RESUMEN ESTADISTICO ---
+CPU  | media: 239.042 ms | mediana: 238.650 ms | desviacion: 7.629 ms
+CUDA | media: 91.901 ms | mediana: 90.948 ms | desviacion: 3.418 ms
+Speedup mediano CPU/CUDA: 2.624x
+
+--- DESGLOSE PROMEDIO CUDA POR REPETICION ---
+Conversion de particulas (CPU): 0.185 ms
+Construccion del octree (CPU): 6.885 ms
+Transferencias H2D: 4.057 ms
+Kernel Barnes-Hut: 79.001 ms
+Kernels Leapfrog: 0.232 ms
+Transferencias D2H: 0.719 ms
+Tiempo total medido dentro del integrador: 91.892 ms
+Nota: los tiempos de etapas son acumulados; el tiempo total incluye trabajo CPU, transferencias y kernels.
+CSV: resultados/auditoria/benchmarks/benchmark_resultados_estadisticos.csv
+=== BENCHMARK BARNES-HUT CPU VS CUDA ===
+Particulas: 5000 | Pasos: 10 | Theta: 0.500 | Repeticiones: 15 | Bloque: 256
+GPU: Tesla T4 | CUDA runtime: 13000 | driver API: 13000 | NVCC: 13.0.88
+Calentamiento CPU y CUDA...
+Repeticion 1: CPU 845.068 ms | CUDA 214.678 ms
+Repeticion 2: CPU 828.003 ms | CUDA 129.002 ms
+Repeticion 3: CPU 1094.454 ms | CUDA 121.563 ms
+Repeticion 4: CPU 1258.007 ms | CUDA 115.834 ms
+Repeticion 5: CPU 1190.115 ms | CUDA 159.727 ms
+Repeticion 6: CPU 842.624 ms | CUDA 144.472 ms
+Repeticion 7: CPU 838.780 ms | CUDA 132.408 ms
+Repeticion 8: CPU 842.720 ms | CUDA 105.263 ms
+Repeticion 9: CPU 839.391 ms | CUDA 104.709 ms
+Repeticion 10: CPU 852.772 ms | CUDA 122.818 ms
+Repeticion 11: CPU 840.560 ms | CUDA 186.067 ms
+Repeticion 12: CPU 845.750 ms | CUDA 180.764 ms
+Repeticion 13: CPU 840.297 ms | CUDA 153.086 ms
+Repeticion 14: CPU 883.320 ms | CUDA 140.091 ms
+Repeticion 15: CPU 877.513 ms | CUDA 126.636 ms
+
+--- RESUMEN ESTADISTICO ---
+CPU  | media: 914.625 ms | mediana: 845.068 ms | desviacion: 141.973 ms
+CUDA | media: 142.475 ms | mediana: 132.408 ms | desviacion: 31.484 ms
+Speedup mediano CPU/CUDA: 6.382x
+
+--- DESGLOSE PROMEDIO CUDA POR REPETICION ---
+Conversion de particulas (CPU): 0.469 ms
+Construccion del octree (CPU): 18.165 ms
+Transferencias H2D: 8.239 ms
+Kernel Barnes-Hut: 113.036 ms
+Kernels Leapfrog: 0.241 ms
+Transferencias D2H: 1.432 ms
+Tiempo total medido dentro del integrador: 142.467 ms
+Nota: los tiempos de etapas son acumulados; el tiempo total incluye trabajo CPU, transferencias y kernels.
+CSV: resultados/auditoria/benchmarks/benchmark_resultados_estadisticos.csv
+=== BENCHMARK BARNES-HUT CPU VS CUDA ===
+Particulas: 10000 | Pasos: 10 | Theta: 0.500 | Repeticiones: 15 | Bloque: 256
+GPU: Tesla T4 | CUDA runtime: 13000 | driver API: 13000 | NVCC: 13.0.88
+Calentamiento CPU y CUDA...
+Repeticion 1: CPU 3086.523 ms | CUDA 286.759 ms
+Repeticion 2: CPU 2270.722 ms | CUDA 310.535 ms
+Repeticion 3: CPU 2258.753 ms | CUDA 280.058 ms
+Repeticion 4: CPU 2254.306 ms | CUDA 269.766 ms
+Repeticion 5: CPU 2679.355 ms | CUDA 308.648 ms
+Repeticion 6: CPU 2836.416 ms | CUDA 277.748 ms
+Repeticion 7: CPU 2260.249 ms | CUDA 265.371 ms
+Repeticion 8: CPU 2257.132 ms | CUDA 305.937 ms
+Repeticion 9: CPU 2254.274 ms | CUDA 277.293 ms
+Repeticion 10: CPU 2889.933 ms | CUDA 281.652 ms
+Repeticion 11: CPU 2582.710 ms | CUDA 291.409 ms
+Repeticion 12: CPU 2259.569 ms | CUDA 263.983 ms
+Repeticion 13: CPU 2283.350 ms | CUDA 278.864 ms
+Repeticion 14: CPU 2306.250 ms | CUDA 292.449 ms
+Repeticion 15: CPU 3138.132 ms | CUDA 293.899 ms
+
+--- RESUMEN ESTADISTICO ---
+CPU  | media: 2507.845 ms | mediana: 2283.350 ms | desviacion: 332.178 ms
+CUDA | media: 285.625 ms | mediana: 281.652 ms | desviacion: 14.801 ms
+Speedup mediano CPU/CUDA: 8.107x
+
+--- DESGLOSE PROMEDIO CUDA POR REPETICION ---
+Conversion de particulas (CPU): 1.094 ms
+Construccion del octree (CPU): 33.260 ms
+Transferencias H2D: 13.043 ms
+Kernel Barnes-Hut: 234.402 ms
+Kernels Leapfrog: 0.366 ms
+Transferencias D2H: 2.480 ms
+Tiempo total medido dentro del integrador: 285.617 ms
+Nota: los tiempos de etapas son acumulados; el tiempo total incluye trabajo CPU, transferencias y kernels.
+CSV: resultados/auditoria/benchmarks/benchmark_resultados_estadisticos.csv
+=== BENCHMARK BARNES-HUT CPU VS CUDA ===
+Particulas: 20000 | Pasos: 10 | Theta: 0.500 | Repeticiones: 15 | Bloque: 256
+GPU: Tesla T4 | CUDA runtime: 13000 | driver API: 13000 | NVCC: 13.0.88
+Calentamiento CPU y CUDA...
+Repeticion 1: CPU 5637.720 ms | CUDA 509.046 ms
+Repeticion 2: CPU 6690.916 ms | CUDA 479.629 ms
+Repeticion 3: CPU 5621.436 ms | CUDA 479.687 ms
+Repeticion 4: CPU 6752.575 ms | CUDA 468.633 ms
+Repeticion 5: CPU 5566.918 ms | CUDA 465.587 ms
+Repeticion 6: CPU 6625.493 ms | CUDA 476.385 ms
+Repeticion 7: CPU 5597.249 ms | CUDA 495.056 ms
+Repeticion 8: CPU 6580.980 ms | CUDA 473.006 ms
+Repeticion 9: CPU 5689.483 ms | CUDA 498.546 ms
+Repeticion 10: CPU 6604.656 ms | CUDA 470.157 ms
+Repeticion 11: CPU 5567.266 ms | CUDA 468.611 ms
+Repeticion 12: CPU 6614.334 ms | CUDA 518.698 ms
+Repeticion 13: CPU 5585.228 ms | CUDA 460.831 ms
+Repeticion 14: CPU 6515.445 ms | CUDA 511.560 ms
+Repeticion 15: CPU 5644.414 ms | CUDA 489.940 ms
+
+--- RESUMEN ESTADISTICO ---
+CPU  | media: 6086.274 ms | mediana: 5689.483 ms | desviacion: 526.175 ms
+CUDA | media: 484.358 ms | mediana: 479.629 ms | desviacion: 18.352 ms
+Speedup mediano CPU/CUDA: 11.862x
+
+--- DESGLOSE PROMEDIO CUDA POR REPETICION ---
+Conversion de particulas (CPU): 2.544 ms
+Construccion del octree (CPU): 62.898 ms
+Transferencias H2D: 23.127 ms
+Kernel Barnes-Hut: 389.665 ms
+Kernels Leapfrog: 0.560 ms
+Transferencias D2H: 4.560 ms
+Tiempo total medido dentro del integrador: 484.351 ms
+Nota: los tiempos de etapas son acumulados; el tiempo total incluye trabajo CPU, transferencias y kernels.
+CSV: resultados/auditoria/benchmarks/benchmark_resultados_estadisticos.csv
+
+========== COMPUTE SANITIZER MEMCHECK ==========
+--- Compute Sanitizer: memcheck ---
+========= COMPUTE-SANITIZER
+=== VALIDACION CPU VS CUDA ===
+Particulas: 20000
+Pasos: 10
+Theta: 0.50
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Error maximo aceleracion inicial: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Paso 1 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 1 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Paso 2 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 2 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Paso 3 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 3 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Paso 4 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 4 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Paso 5 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 5 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Paso 6 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 6 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Paso 7 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 7 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Paso 8 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 8 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Paso 9 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 9 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Paso 10 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 10 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -3.425536702022e+02 | CUDA: -3.425536702022e+02 | Error: 0.000000000000e+00
+Error maximo aceleracion final (mismo estado): 0.000000000000e+00
+Error maximo posicion: 0.000000000000e+00
+Error maximo velocidad: 0.000000000000e+00
+VALIDACION CPU VS CUDA SUPERADA
+========= ERROR SUMMARY: 0 errors
+--- Compute Sanitizer: racecheck ---
+========= COMPUTE-SANITIZER
+=== VALIDACION CPU VS CUDA ===
+Particulas: 20000
+Pasos: 10
+Theta: 0.50
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Error maximo aceleracion inicial: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Paso 1 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 1 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Paso 2 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 2 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Paso 3 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 3 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Paso 4 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 4 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Paso 5 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 5 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Paso 6 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 6 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Paso 7 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 7 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Paso 8 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 8 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Paso 9 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 9 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Paso 10 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 10 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -3.425536702022e+02 | CUDA: -3.425536702022e+02 | Error: 0.000000000000e+00
+Error maximo aceleracion final (mismo estado): 0.000000000000e+00
+Error maximo posicion: 0.000000000000e+00
+Error maximo velocidad: 0.000000000000e+00
+VALIDACION CPU VS CUDA SUPERADA
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+--- Compute Sanitizer: initcheck ---
+========= COMPUTE-SANITIZER
+=== VALIDACION CPU VS CUDA ===
+Particulas: 20000
+Pasos: 10
+Theta: 0.50
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Error maximo aceleracion inicial: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Paso 1 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 1 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Paso 2 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 2 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Paso 3 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 3 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Paso 4 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 4 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Paso 5 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 5 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Paso 6 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 6 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Paso 7 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 7 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Paso 8 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 8 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Paso 9 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 9 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Paso 10 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 10 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -3.425536702022e+02 | CUDA: -3.425536702022e+02 | Error: 0.000000000000e+00
+Error maximo aceleracion final (mismo estado): 0.000000000000e+00
+Error maximo posicion: 0.000000000000e+00
+Error maximo velocidad: 0.000000000000e+00
+VALIDACION CPU VS CUDA SUPERADA
+========= ERROR SUMMARY: 0 errors
+--- Compute Sanitizer: synccheck ---
+========= COMPUTE-SANITIZER
+=== VALIDACION CPU VS CUDA ===
+Particulas: 20000
+Pasos: 10
+Theta: 0.50
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Error maximo aceleracion inicial: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.516040634583e+04 | CUDA: 1.516040634583e+04 | Error: 0.000000000000e+00
+Paso 1 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 1 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.556298283962e+04 | CUDA: 1.556298283962e+04 | Error: 0.000000000000e+00
+Paso 2 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 2 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.690520608843e+04 | CUDA: 1.690520608843e+04 | Error: 0.000000000000e+00
+Paso 3 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 3 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 1.952945139080e+04 | CUDA: 1.952945139080e+04 | Error: 0.000000000000e+00
+Paso 4 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 4 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 2.452886363080e+04 | CUDA: 2.452886363080e+04 | Error: 0.000000000000e+00
+Paso 5 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 5 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.788123345453e+04 | CUDA: 3.788123345453e+04 | Error: 0.000000000000e+00
+Paso 6 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 6 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -1.203142536979e+04 | CUDA: -1.203142536979e+04 | Error: 0.000000000000e+00
+Paso 7 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 7 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: 3.215789810634e+04 | CUDA: 3.215789810634e+04 | Error: 0.000000000000e+00
+Paso 8 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 8 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -7.899963578089e+03 | CUDA: -7.899963578089e+03 | Error: 0.000000000000e+00
+Paso 9 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 9 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -2.012223303047e+03 | CUDA: -2.012223303047e+03 | Error: 0.000000000000e+00
+Paso 10 | Aceleracion mismo estado CPU: 0.000000000000e+00 | mismo estado CUDA: 0.000000000000e+00 | diferencia entre estados: 0.000000000000e+00
+Paso 10 | Error posicion: 0.000000000000e+00 | Error velocidad: 0.000000000000e+00
+Mayor diferencia aceleracion | Particula: 0 | Componente: X | CPU: -3.425536702022e+02 | CUDA: -3.425536702022e+02 | Error: 0.000000000000e+00
+Error maximo aceleracion final (mismo estado): 0.000000000000e+00
+Error maximo posicion: 0.000000000000e+00
+Error maximo velocidad: 0.000000000000e+00
+VALIDACION CPU VS CUDA SUPERADA
+========= ERROR SUMMARY: 0 errors
+campaign_end=2026-12-11T05:24:03+00:00
+campaign_log=resultados/auditoria/cuda/colab_campaign_20261211_051250.log
+CSV: resultados/auditoria/benchmarks/benchmark_resultados_estadisticos.csv

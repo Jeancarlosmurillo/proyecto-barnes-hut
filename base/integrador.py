@@ -15,7 +15,7 @@ def calcular_aceleraciones(particulas, theta):
 
 
 def paso_leapfrog(particulas, dt=0.001, theta=0.5):
-    if dt <= 0:
+    if not np.isfinite(dt) or dt <= 0:
         raise ValueError("El paso de tiempo debe ser positivo.")
 
     if not particulas:
