@@ -14,6 +14,15 @@ class Particula:
         if self.velocidad.shape != (3,):
             raise ValueError("La velocidad debe tener 3 componentes.")
 
+        if not np.all(np.isfinite(self.posicion)):
+            raise ValueError("La posición debe contener valores finitos.")
+
+        if not np.all(np.isfinite(self.velocidad)):
+            raise ValueError("La velocidad debe contener valores finitos.")
+
+        if not np.isfinite(self.masa):
+            raise ValueError("La masa debe ser finita.")
+
         if self.masa <= 0:
             raise ValueError("La masa debe ser mayor que cero.")
 

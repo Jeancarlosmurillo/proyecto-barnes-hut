@@ -3,3 +3,14 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .ipynb_checkpoints/
+# Auditoria CUDA y copias locales
+/validar_cuda
+/octree_cuda
+/barnes_hut_cuda
+/integrador_cuda
+/benchmark_cuda
+/_audit_gitworktree/
+/_audit_worktree/
+/_colab_results_review/
+/_initial_backup/
+/paquete_campana_colab.zip

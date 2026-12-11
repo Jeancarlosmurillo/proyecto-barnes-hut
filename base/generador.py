@@ -4,7 +4,7 @@ from base.particula import Particula
 
 
 def generar_particulas(cantidad, semilla=42):
-    if cantidad <= 0:
+    if not isinstance(cantidad, (int, np.integer)) or cantidad <= 0:
         raise ValueError("La cantidad de partículas debe ser positiva.")
 
     generador = np.random.default_rng(semilla)

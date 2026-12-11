@@ -9,11 +9,15 @@ THETA = 0.5
 EPSILON2 = EPSILON ** 2
 
 
+def _validar_theta(theta):
+    if not np.isfinite(theta) or theta < 0:
+        raise ValueError("Theta debe ser finito y no negativo.")
+
+
 def calcular_aceleracion_barnes_hut(
     particula, nodo, theta=THETA
 ):
-    if theta < 0:
-        raise ValueError("Theta no puede ser negativo")
+    _validar_theta(theta)
 
     if nodo is None or nodo.masa_total == 0:
         return np.zeros(3, dtype=float)
@@ -105,6 +109,7 @@ def calcular_aceleracion_barnes_hut(
 def calcular_todas_barnes_hut(
     particulas, arbol, theta=THETA
 ):
+    _validar_theta(theta)
     aceleraciones = np.empty(
         (len(particulas), 3),
         dtype=float

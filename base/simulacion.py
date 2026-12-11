@@ -43,6 +43,9 @@ def calcular_energia(particulas):
 def ejecutar_simulacion(particulas, pasos=100,
                        dt=0.001, theta=0.5):
 
+    if not isinstance(pasos, (int, np.integer)) or pasos < 0:
+        raise ValueError("La cantidad de pasos debe ser un entero no negativo.")
+
     energia_inicial = calcular_energia(particulas)
 
     print(f"Energía inicial: {energia_inicial:.10f}")
