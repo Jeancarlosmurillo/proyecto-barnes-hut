@@ -1,6 +1,6 @@
-# Barnes–Hut 3D (CPU)
+# Barnes-Hut 3D (CPU, CUDA y variantes paralelas)
 
-Prototipo Python de gravedad Newtoniana suavizada en 3D. Implementa una referencia de fuerza directa, un octree y Barnes–Hut, además de integración Leapfrog Kick–Drift–Kick. El estado actual es **solo CPU**: `cuda/`, `mpi/`, `openmp/` y `multiprocessing/` no contienen implementaciones.
+Proyecto de gravedad Newtoniana suavizada en 3D. Implementa fuerza directa, octree, Barnes-Hut y Leapfrog Kick-Drift-Kick en Python, además de fuentes CUDA y variantes MPI/OpenMP y multiprocessing incorporadas en `main`.
 
 ## Requisitos y ejecución
 
@@ -41,7 +41,7 @@ Registra mediana, media y desviación estándar de construcción, fuerza Barnes�
 - `resultados/`: mediciones; conservar los CSV históricos.
 - `documentacion/`: auditoría, cambios y evidencias de validación.
 
-## Backend CUDA (fuente incluida)
+## Backend CUDA
 
 El backend opcional está en `cuda/`; la compilación usa el Makefile de la raíz. Requiere GPU NVIDIA y CUDA Toolkit:
 
@@ -57,4 +57,28 @@ La compilación conserva aritmética `double` y fuerza `--fmad=false`. `BLOCK_SI
 bash pruebas/ejecutar_campana_colab.sh
 ```
 
-El código CUDA procede del ZIP proporcionado y se integró con la estructura de esta rama. Aún no se ha compilado ni ejecutado en este equipo local, que carece de CUDA; la validación en Colab sigue pendiente.
+El código CUDA procede del ZIP proporcionado y se integró con la estructura del proyecto. La campaña Colab documentada en `resultados/auditoria/cuda/` se ejecutó en Tesla T4; el entorno Windows local necesita CUDA Toolkit y GPU para recompilar CUDA.
+
+## Ejecución rápida en Windows (CPU)
+
+Desde la raíz del repositorio:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python main.py
+python -m pytest -q
+```
+
+## Ejecución CUDA en Colab
+
+Activa un runtime GPU y ejecuta desde la raíz:
+
+```bash
+make clean
+make test BLOCK_SIZE=128
+bash pruebas/ejecutar_campana_colab.sh
+```
+
+La campaña prueba bloques 64, 128 y 256, tamaños 2.000/5.000/10.000/20.000, validadores y Compute Sanitizer. Los artefactos quedan en `resultados/auditoria/`.
