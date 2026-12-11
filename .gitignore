@@ -10,3 +10,10 @@ __pycache__/
 /barnes_hut_cuda
 /integrador_cuda
 /benchmark_cuda
+
+# Copias y paquetes locales de transferencia; no forman parte del proyecto.
+/_audit_gitworktree/
+/_audit_worktree/
+/_colab_results_review/
+/_initial_backup/
+/paquete_campana_colab.zip
